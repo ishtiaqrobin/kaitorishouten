@@ -50,24 +50,11 @@ export const Route = createFileRoute("/reserve")({
 
 function ReservePage() {
   const { lines, total, count, setQuantity, remove, clear } = useReservation();
-  const [submitted, setSubmitted] = useState(false);
+  const navigate = useNavigate();
+  const [preferredDate, setPreferredDate] = useState<Date | undefined>();
+  const [timeSlot, setTimeSlot] = useState<string>(timeSlots[0]);
+  const [method, setMethod] = useState<ReservationRequest["method"]>("mail");
 
-  if (submitted) {
-    return (
-      <>
-        <PageHeader title="Reservation received" crumbs={[{ label: "Reservation" }]} />
-        <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-          <p className="text-sm text-muted-foreground">
-            This is a demo site, so nothing was really sent. On the live service you would now
-            receive a confirmation email with your eKYC link and a prepaid shipping label.
-          </p>
-          <Button asChild className="mt-8">
-            <Link to="/">Back to home</Link>
-          </Button>
-        </div>
-      </>
-    );
-  }
 
   return (
     <>
