@@ -110,7 +110,7 @@ export function HeroCarousel() {
           ))}
         </ul>
         <Link
-          to={slide.cta.to}
+          to={slide.cta.to as "/"}
           className="mt-8 inline-flex w-fit items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           {slide.cta.label}

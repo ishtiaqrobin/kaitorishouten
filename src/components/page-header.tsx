@@ -21,7 +21,7 @@ export function PageHeader({
             <span key={crumb.label} className="flex items-center gap-2">
               <span aria-hidden>/</span>
               {crumb.to ? (
-                <Link to={crumb.to} className="hover:text-primary">
+                <Link to={crumb.to as "/"} className="hover:text-primary">
                   {crumb.label}
                 </Link>
               ) : (
