@@ -284,7 +284,11 @@ function ReservePage() {
               Submit reservation
             </Button>
             <p className="text-xs text-muted-foreground">
-              Demo site. No data is transmitted or stored anywhere.
+              Demo site. No data is transmitted or stored anywhere. Already booked?{" "}
+              <Link to="/manage-reservation" className="underline hover:text-primary">
+                Change or cancel your reservation
+              </Link>
+              .
             </p>
           </form>
         </div>
