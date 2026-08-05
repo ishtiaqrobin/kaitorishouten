@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ManageReservationRouteImport } from './routes/manage-reservation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReservationConfirmedRouteImport } from './routes/reservation-confirmed'
 import { Route as ReserveRouteImport } from './routes/reserve'
@@ -45,6 +46,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManageReservationRoute = ManageReservationRouteImport.update({
+  id: '/manage-reservation',
+  path: '/manage-reservation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reserve': typeof ReserveRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reserve': typeof ReserveRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reserve': typeof ReserveRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/contact'
     | '/faq'
+    | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
     | '/reserve'
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/contact'
     | '/faq'
+    | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
     | '/reserve'
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/contact'
     | '/faq'
+    | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
     | '/reserve'
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   CompanyRoute: typeof CompanyRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  ManageReservationRoute: typeof ManageReservationRoute
   PrivacyRoute: typeof PrivacyRoute
   ReservationConfirmedRoute: typeof ReservationConfirmedRoute
   ReserveRoute: typeof ReserveRoute
@@ -279,6 +292,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manage-reservation': {
+      id: '/manage-reservation'
+      path: '/manage-reservation'
+      fullPath: '/manage-reservation'
+      preLoaderRoute: typeof ManageReservationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -380,6 +400,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyRoute: CompanyRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  ManageReservationRoute: ManageReservationRoute,
   PrivacyRoute: PrivacyRoute,
   ReservationConfirmedRoute: ReservationConfirmedRoute,
   ReserveRoute: ReserveRoute,

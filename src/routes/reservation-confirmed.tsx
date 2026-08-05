@@ -144,12 +144,16 @@ function ReservationConfirmedPage() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
+            <Link to="/manage-reservation">Change or cancel this reservation</Link>
+          </Button>
+          <Button asChild variant="outline">
             <Link to="/">Back to home</Link>
           </Button>
           <Button asChild variant="outline">
             <Link to="/reserve">Start another reservation</Link>
           </Button>
         </div>
+
       </div>
     </>
   );

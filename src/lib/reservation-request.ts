@@ -8,8 +8,11 @@ export type ReservationRequestItem = {
   lineTotal: number;
 };
 
+export type ReservationStatus = "active" | "cancelled";
+
 export type ReservationRequest = {
   reference: string;
+  status?: ReservationStatus;
   createdAt: string;
   name: string;
   email: string;
@@ -33,22 +36,84 @@ export function makeReference() {
   return `KS-${stamp}-${rand}`;
 }
 
-export function saveReservationRequest(request: ReservationRequest) {
+const STORE_KEY = "kaitori-reservation-store";
+
+function readStore(): Record<string, ReservationRequest> {
   try {
-    window.sessionStorage.setItem(KEY, JSON.stringify(request));
+    const raw = window.localStorage.getItem(STORE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, ReservationRequest>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeStore(store: Record<string, ReservationRequest>) {
+  try {
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(store));
   } catch {
     /* ignore */
   }
 }
 
+export function saveReservationRequest(request: ReservationRequest) {
+  const record: ReservationRequest = { status: "active", ...request };
+  try {
+    window.sessionStorage.setItem(KEY, JSON.stringify(record));
+  } catch {
+    /* ignore */
+  }
+  const store = readStore();
+  store[record.reference.toUpperCase()] = record;
+  writeStore(store);
+}
+
 export function loadReservationRequest(): ReservationRequest | null {
   try {
     const raw = window.sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as ReservationRequest) : null;
+    const current = raw ? (JSON.parse(raw) as ReservationRequest) : null;
+    if (!current) return null;
+    return findReservationRequest(current.reference) ?? current;
   } catch {
     return null;
   }
 }
+
+export function findReservationRequest(reference: string): ReservationRequest | null {
+  if (!reference) return null;
+  return readStore()[reference.trim().toUpperCase()] ?? null;
+}
+
+export function updateReservationRequest(
+  reference: string,
+  patch: Partial<ReservationRequest>,
+): ReservationRequest | null {
+  const store = readStore();
+  const key = reference.trim().toUpperCase();
+  const existing = store[key];
+  if (!existing) return null;
+  const updated = { ...existing, ...patch, reference: existing.reference };
+  store[key] = updated;
+  writeStore(store);
+  syncSession(updated);
+  return updated;
+}
+
+export function cancelReservationRequest(reference: string): ReservationRequest | null {
+  return updateReservationRequest(reference, { status: "cancelled" });
+}
+
+function syncSession(record: ReservationRequest) {
+  try {
+    const raw = window.sessionStorage.getItem(KEY);
+    const current = raw ? (JSON.parse(raw) as ReservationRequest) : null;
+    if (current && current.reference === record.reference) {
+      window.sessionStorage.setItem(KEY, JSON.stringify(record));
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
 
 export const methodLabels: Record<ReservationRequest["method"], string> = {
   mail: "Mail-in with free kit",
