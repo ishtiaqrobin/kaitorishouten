@@ -25,6 +25,7 @@ const ReservationContext = createContext<ReservationContextValue | null>(null);
 
 export function ReservationProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<ReservationLine[]>([]);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
@@ -33,15 +34,17 @@ export function ReservationProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore malformed storage */
     }
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
     } catch {
       /* ignore quota errors */
     }
-  }, [lines]);
+  }, [lines, hydrated]);
 
   const add = useCallback((productId: string, condition: Condition, quantity = 1) => {
     setLines((prev) => {

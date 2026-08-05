@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   applyFilters,
   defaultFilters,
@@ -36,10 +36,12 @@ export const Route = createFileRoute("/category/$group/")({
 
 function CategoryGroupPage() {
   const { group } = Route.useLoaderData();
+  return <CategoryGroupContent key={group.slug} group={group} />;
+}
+
+function CategoryGroupContent({ group }: { group: NonNullable<ReturnType<typeof getGroup>> }) {
   const base = useMemo(() => productsIn(group.slug), [group.slug]);
   const [filters, setFilters] = useState<ProductFilterState>(() => defaultFilters(base));
-
-  useEffect(() => setFilters(defaultFilters(base)), [base]);
 
   const items = useMemo(() => applyFilters(base, filters), [base, filters]);
 

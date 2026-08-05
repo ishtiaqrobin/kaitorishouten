@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   applyFilters,
   defaultFilters,
@@ -46,15 +46,26 @@ const PER_PAGE = 8;
 
 function SubcategoryPage() {
   const { group, sub } = Route.useLoaderData();
+  return (
+    <SubcategoryContent
+      key={`${group.slug}/${sub.slug}`}
+      group={group}
+      sub={sub}
+    />
+  );
+}
+
+function SubcategoryContent({
+  group,
+  sub,
+}: {
+  group: NonNullable<ReturnType<typeof getGroup>>;
+  sub: NonNullable<ReturnType<typeof getSub>>;
+}) {
   const base = useMemo(() => productsIn(group.slug, sub.slug), [group.slug, sub.slug]);
   const [sort, setSort] = useState("price-desc");
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState<ProductFilterState>(() => defaultFilters(base));
-
-  useEffect(() => {
-    setFilters(defaultFilters(base));
-    setPage(1);
-  }, [base]);
 
   const all = useMemo(() => {
     const list = applyFilters(base, filters);

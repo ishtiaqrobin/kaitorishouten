@@ -504,7 +504,7 @@ export const popularCategories = [
   { label: "Apple Mac", group: "electronics", sub: "apple", tint: "oklch(0.84 0.07 220)" },
   { label: "Switch 2", group: "electronics", sub: "consoles", tint: "oklch(0.82 0.16 80)" },
   { label: "Tablets", group: "mobile", sub: "tablets", tint: "oklch(0.68 0.2 40)" },
-  { label: "Cameras", group: "lifestyle", sub: "watches", tint: "oklch(0.6 0.21 5)" },
+  { label: "Cameras", group: "electronics", sub: "cameras", tint: "oklch(0.6 0.21 5)" },
   { label: "Whisky", group: "lifestyle", sub: "whisky", tint: "oklch(0.84 0.17 110)" },
 ] as const;
 

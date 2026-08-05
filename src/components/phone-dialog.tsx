@@ -11,7 +11,7 @@ import { stores } from "@/data/site";
 
 export function PhoneDialog({ children }: { children: ReactNode }) {
   const counters = stores.filter((s) => s.id !== "mail-center");
-  const mail = stores.find((s) => s.id === "mail-center")!;
+  const mail = stores.find((s) => s.id === "mail-center") ?? null;
 
   return (
     <Dialog>
@@ -41,13 +41,15 @@ export function PhoneDialog({ children }: { children: ReactNode }) {
         </p>
 
         <div className="border-t border-border pt-4">
-          <a
-            href={`tel:${mail.phone.replace(/-/g, "")}`}
-            className="block rounded-md border border-border p-3 transition-colors hover:border-primary hover:bg-band"
-          >
-            <p className="text-xs text-muted-foreground">Mail-in line</p>
-            <p className="text-lg font-bold text-primary">{mail.phone}</p>
-          </a>
+          {mail && (
+            <a
+              href={`tel:${mail.phone.replace(/-/g, "")}`}
+              className="block rounded-md border border-border p-3 transition-colors hover:border-primary hover:bg-band"
+            >
+              <p className="text-xs text-muted-foreground">Mail-in line</p>
+              <p className="text-lg font-bold text-primary">{mail.phone}</p>
+            </a>
+          )}
           <p className="mt-2 text-xs text-muted-foreground">
             Mail-in hours 10:20 - 18:30 (Mon-Fri, public holidays). For cancellations and
             quantity changes please use the enquiry form.
