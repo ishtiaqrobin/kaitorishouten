@@ -59,7 +59,7 @@ function StoreDetail() {
 
           <h2 className="mt-10 text-base font-bold">Services at this counter</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {store.services.map((service) => (
+            {store.services.map((service: string) => (
               <li
                 key={service}
                 className="rounded-md border border-border px-4 py-3 text-sm"

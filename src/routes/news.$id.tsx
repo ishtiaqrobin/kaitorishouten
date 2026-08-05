@@ -43,7 +43,7 @@ function NewsDetail() {
           </span>
         </div>
         <div className="mt-6 space-y-4 text-sm leading-7">
-          {item.body.map((paragraph) => (
+          {item.body.map((paragraph: string) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>

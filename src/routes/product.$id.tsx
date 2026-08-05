@@ -131,7 +131,7 @@ function ProductPage() {
           <div className="mt-8">
             <h3 className="text-base font-bold">Specifications</h3>
             <dl className="mt-3 overflow-hidden rounded-lg border border-border text-sm">
-              {product.specs.map((spec) => (
+              {product.specs.map((spec: { label: string; value: string }) => (
                 <div key={spec.label} className="flex border-b border-border last:border-0">
                   <dt className="w-40 shrink-0 bg-band px-4 py-3 text-muted-foreground">
                     {spec.label}

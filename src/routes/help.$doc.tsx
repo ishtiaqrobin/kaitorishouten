@@ -33,11 +33,11 @@ function HelpPage() {
       <PageHeader title={doc.title} lead={doc.intro} crumbs={[{ label: "Help" }]} />
       <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 lg:grid-cols-[1fr_240px]">
         <div className="space-y-8">
-          {doc.sections.map((section) => (
+          {doc.sections.map((section: { heading: string; paragraphs: string[] }) => (
             <section key={section.heading}>
               <h2 className="text-base font-bold">{section.heading}</h2>
               <div className="mt-2 space-y-3 text-sm leading-7 text-muted-foreground">
-                {section.paragraphs.map((paragraph) => (
+                {section.paragraphs.map((paragraph: string) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>

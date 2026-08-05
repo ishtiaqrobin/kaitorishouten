@@ -39,7 +39,7 @@ function FlowPage() {
 
       <div className="mx-auto max-w-4xl px-4 py-12">
         <ol className="space-y-4">
-          {flow.steps.map((step, i) => (
+          {flow.steps.map((step: { title: string; text: string }, i: number) => (
             <li key={step.title} className="flex gap-5 rounded-lg border border-border p-6">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                 {i + 1}
@@ -55,7 +55,7 @@ function FlowPage() {
         <div className="mt-10 rounded-lg bg-band p-6">
           <h2 className="text-base font-bold">Before you start</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {flow.checklist.map((item) => (
+            {flow.checklist.map((item: string) => (
               <li key={item} className="flex gap-3">
                 <span className="text-primary">✓</span>
                 <span>{item}</span>

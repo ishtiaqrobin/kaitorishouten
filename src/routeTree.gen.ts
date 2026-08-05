@@ -10,12 +10,60 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FlowMethodRouteImport } from './routes/flow.$method'
+import { Route as HelpDocRouteImport } from './routes/help.$doc'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsIdRouteImport } from './routes/news.$id'
+import { Route as ProductIdRouteImport } from './routes/product.$id'
+import { Route as ShopsIndexRouteImport } from './routes/shops.index'
+import { Route as ShopsIdRouteImport } from './routes/shops.$id'
 import { Route as CategoryGroupIndexRouteImport } from './routes/category.$group.index'
 import { Route as CategoryGroupSubRouteImport } from './routes/category.$group.$sub'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlowMethodRoute = FlowMethodRouteImport.update({
+  id: '/flow/$method',
+  path: '/flow/$method',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpDocRoute = HelpDocRouteImport.update({
+  id: '/help/$doc',
+  path: '/help/$doc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIdRoute = NewsIdRouteImport.update({
+  id: '/news/$id',
+  path: '/news/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductIdRoute = ProductIdRouteImport.update({
+  id: '/product/$id',
+  path: '/product/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopsIndexRoute = ShopsIndexRouteImport.update({
+  id: '/shops/',
+  path: '/shops/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopsIdRoute = ShopsIdRouteImport.update({
+  id: '/shops/$id',
+  path: '/shops/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategoryGroupIndexRoute = CategoryGroupIndexRouteImport.update({
@@ -31,30 +79,96 @@ const CategoryGroupSubRoute = CategoryGroupSubRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/faq': typeof FaqRoute
+  '/flow/$method': typeof FlowMethodRoute
+  '/help/$doc': typeof HelpDocRoute
+  '/news/$id': typeof NewsIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/shops/$id': typeof ShopsIdRoute
+  '/news/': typeof NewsIndexRoute
+  '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
   '/category/$group/': typeof CategoryGroupIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/faq': typeof FaqRoute
+  '/flow/$method': typeof FlowMethodRoute
+  '/help/$doc': typeof HelpDocRoute
+  '/news/$id': typeof NewsIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/shops/$id': typeof ShopsIdRoute
+  '/news': typeof NewsIndexRoute
+  '/shops': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
   '/category/$group': typeof CategoryGroupIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/faq': typeof FaqRoute
+  '/flow/$method': typeof FlowMethodRoute
+  '/help/$doc': typeof HelpDocRoute
+  '/news/$id': typeof NewsIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/shops/$id': typeof ShopsIdRoute
+  '/news/': typeof NewsIndexRoute
+  '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
   '/category/$group/': typeof CategoryGroupIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/category/$group/$sub' | '/category/$group/'
+  fullPaths:
+    | '/'
+    | '/faq'
+    | '/flow/$method'
+    | '/help/$doc'
+    | '/news/$id'
+    | '/product/$id'
+    | '/shops/$id'
+    | '/news/'
+    | '/shops/'
+    | '/category/$group/$sub'
+    | '/category/$group/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/category/$group/$sub' | '/category/$group'
-  id: '__root__' | '/' | '/category/$group/$sub' | '/category/$group/'
+  to:
+    | '/'
+    | '/faq'
+    | '/flow/$method'
+    | '/help/$doc'
+    | '/news/$id'
+    | '/product/$id'
+    | '/shops/$id'
+    | '/news'
+    | '/shops'
+    | '/category/$group/$sub'
+    | '/category/$group'
+  id:
+    | '__root__'
+    | '/'
+    | '/faq'
+    | '/flow/$method'
+    | '/help/$doc'
+    | '/news/$id'
+    | '/product/$id'
+    | '/shops/$id'
+    | '/news/'
+    | '/shops/'
+    | '/category/$group/$sub'
+    | '/category/$group/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FaqRoute: typeof FaqRoute
+  FlowMethodRoute: typeof FlowMethodRoute
+  HelpDocRoute: typeof HelpDocRoute
+  NewsIdRoute: typeof NewsIdRoute
+  ProductIdRoute: typeof ProductIdRoute
+  ShopsIdRoute: typeof ShopsIdRoute
+  NewsIndexRoute: typeof NewsIndexRoute
+  ShopsIndexRoute: typeof ShopsIndexRoute
   CategoryGroupSubRoute: typeof CategoryGroupSubRoute
   CategoryGroupIndexRoute: typeof CategoryGroupIndexRoute
 }
@@ -66,6 +180,62 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flow/$method': {
+      id: '/flow/$method'
+      path: '/flow/$method'
+      fullPath: '/flow/$method'
+      preLoaderRoute: typeof FlowMethodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help/$doc': {
+      id: '/help/$doc'
+      path: '/help/$doc'
+      fullPath: '/help/$doc'
+      preLoaderRoute: typeof HelpDocRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$id': {
+      id: '/news/$id'
+      path: '/news/$id'
+      fullPath: '/news/$id'
+      preLoaderRoute: typeof NewsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$id': {
+      id: '/product/$id'
+      path: '/product/$id'
+      fullPath: '/product/$id'
+      preLoaderRoute: typeof ProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shops/': {
+      id: '/shops/'
+      path: '/shops'
+      fullPath: '/shops/'
+      preLoaderRoute: typeof ShopsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shops/$id': {
+      id: '/shops/$id'
+      path: '/shops/$id'
+      fullPath: '/shops/$id'
+      preLoaderRoute: typeof ShopsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/category/$group/': {
@@ -87,6 +257,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FaqRoute: FaqRoute,
+  FlowMethodRoute: FlowMethodRoute,
+  HelpDocRoute: HelpDocRoute,
+  NewsIdRoute: NewsIdRoute,
+  ProductIdRoute: ProductIdRoute,
+  ShopsIdRoute: ShopsIdRoute,
+  NewsIndexRoute: NewsIndexRoute,
+  ShopsIndexRoute: ShopsIndexRoute,
   CategoryGroupSubRoute: CategoryGroupSubRoute,
   CategoryGroupIndexRoute: CategoryGroupIndexRoute,
 }
