@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CategoryGroupIndexRouteImport } from './routes/category.$group.index'
+import { Route as CategoryGroupSubRouteImport } from './routes/category.$group.$sub'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoryGroupIndexRoute = CategoryGroupIndexRouteImport.update({
+  id: '/category/$group/',
+  path: '/category/$group/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoryGroupSubRoute = CategoryGroupSubRouteImport.update({
+  id: '/category/$group/$sub',
+  path: '/category/$group/$sub',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/category/$group/$sub': typeof CategoryGroupSubRoute
+  '/category/$group/': typeof CategoryGroupIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/category/$group/$sub': typeof CategoryGroupSubRoute
+  '/category/$group': typeof CategoryGroupIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/category/$group/$sub': typeof CategoryGroupSubRoute
+  '/category/$group/': typeof CategoryGroupIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/category/$group/$sub' | '/category/$group/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/category/$group/$sub' | '/category/$group'
+  id: '__root__' | '/' | '/category/$group/$sub' | '/category/$group/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CategoryGroupSubRoute: typeof CategoryGroupSubRoute
+  CategoryGroupIndexRoute: typeof CategoryGroupIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/category/$group/': {
+      id: '/category/$group/'
+      path: '/category/$group'
+      fullPath: '/category/$group/'
+      preLoaderRoute: typeof CategoryGroupIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$group/$sub': {
+      id: '/category/$group/$sub'
+      path: '/category/$group/$sub'
+      fullPath: '/category/$group/$sub'
+      preLoaderRoute: typeof CategoryGroupSubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CategoryGroupSubRoute: CategoryGroupSubRoute,
+  CategoryGroupIndexRoute: CategoryGroupIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
