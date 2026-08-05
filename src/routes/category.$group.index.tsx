@@ -1,4 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import {
+  applyFilters,
+  defaultFilters,
+  ProductFilters,
+  type ProductFilterState,
+} from "@/components/product-filters";
 import { PageHeader } from "@/components/page-header";
 import { ProductCard } from "@/components/product-card";
 import { categoryGroups, getGroup, productsIn, type Subcategory } from "@/data/catalog";
