@@ -1,4 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import {
+  applyFilters,
+  defaultFilters,
+  ProductFilters,
+  type ProductFilterState,
+} from "@/components/product-filters";
 import { PageHeader } from "@/components/page-header";
 import { ProductCard } from "@/components/product-card";
 import { categoryGroups, getGroup, productsIn, type Subcategory } from "@/data/catalog";
@@ -29,7 +36,13 @@ export const Route = createFileRoute("/category/$group/")({
 
 function CategoryGroupPage() {
   const { group } = Route.useLoaderData();
-  const items = productsIn(group.slug);
+  const base = useMemo(() => productsIn(group.slug), [group.slug]);
+  const [filters, setFilters] = useState<ProductFilterState>(() => defaultFilters(base));
+
+  useEffect(() => setFilters(defaultFilters(base)), [base]);
+
+  const items = useMemo(() => applyFilters(base, filters), [base, filters]);
+
 
   return (
     <>
@@ -100,11 +113,25 @@ function CategoryGroupPage() {
           <h2 className="mb-6 mt-12 text-lg font-bold">
             All {group.name.toLowerCase()} prices ({items.length})
           </h2>
+          <div className="mb-6">
+            <ProductFilters
+              items={base}
+              value={filters}
+              onChange={setFilters}
+              resultCount={items.length}
+            />
+          </div>
           <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+          {items.length === 0 && (
+            <p className="rounded-lg border border-border p-8 text-center text-sm text-muted-foreground">
+              No models match these filters.
+            </p>
+          )}
+
         </div>
       </div>
     </>

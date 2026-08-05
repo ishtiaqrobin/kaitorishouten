@@ -1,5 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  applyFilters,
+  defaultFilters,
+  ProductFilters,
+  type ProductFilterState,
+} from "@/components/product-filters";
 import { PageHeader } from "@/components/page-header";
 import { formatYen, getGroup, getSub, productsIn } from "@/data/catalog";
 import { productImage } from "@/lib/images";
@@ -40,20 +46,29 @@ const PER_PAGE = 8;
 
 function SubcategoryPage() {
   const { group, sub } = Route.useLoaderData();
+  const base = useMemo(() => productsIn(group.slug, sub.slug), [group.slug, sub.slug]);
   const [sort, setSort] = useState("price-desc");
   const [page, setPage] = useState(1);
+  const [filters, setFilters] = useState<ProductFilterState>(() => defaultFilters(base));
+
+  useEffect(() => {
+    setFilters(defaultFilters(base));
+    setPage(1);
+  }, [base]);
 
   const all = useMemo(() => {
-    const list = [...productsIn(group.slug, sub.slug)];
-    if (sort === "price-desc") list.sort((a, b) => b.prices.sealed - a.prices.sealed);
-    if (sort === "price-asc") list.sort((a, b) => a.prices.sealed - b.prices.sealed);
+    const list = applyFilters(base, filters);
+    const c = filters.condition;
+    if (sort === "price-desc") list.sort((a, b) => b.prices[c] - a.prices[c]);
+    if (sort === "price-asc") list.sort((a, b) => a.prices[c] - b.prices[c]);
     if (sort === "newest") list.sort((a, b) => b.releasedAt.localeCompare(a.releasedAt));
     if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [group.slug, sub.slug, sort]);
+  }, [base, filters, sort]);
 
   const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
-  const visible = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const safePage = Math.min(page, pages);
+  const visible = all.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
 
   return (
     <>
@@ -67,9 +82,19 @@ function SubcategoryPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-10">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-band p-4">
+        <ProductFilters
+          items={base}
+          value={filters}
+          onChange={(next) => {
+            setFilters(next);
+            setPage(1);
+          }}
+          resultCount={all.length}
+        />
+
+        <div className="mb-6 mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-band p-4">
           <p className="text-sm text-muted-foreground">
-            {all.length} models · prices updated 5 August 2026
+            {all.length} of {base.length} models · prices updated 5 August 2026
           </p>
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">Sort</span>
@@ -92,6 +117,7 @@ function SubcategoryPage() {
             </Select>
           </div>
         </div>
+
 
         <div className="overflow-hidden rounded-lg border border-border">
           <div className="hidden bg-band px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground md:grid md:grid-cols-[80px_1fr_repeat(3,120px)_100px]">
@@ -167,7 +193,7 @@ function SubcategoryPage() {
                 key={n}
                 onClick={() => setPage(n)}
                 className={`h-9 w-9 rounded-md border text-sm ${
-                  n === page
+                  n === safePage
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border hover:border-primary"
                 }`}
