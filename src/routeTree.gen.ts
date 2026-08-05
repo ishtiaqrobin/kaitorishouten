@@ -14,6 +14,7 @@ import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReservationConfirmedRouteImport } from './routes/reservation-confirmed'
 import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
@@ -49,6 +50,11 @@ const FaqRoute = FaqRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReservationConfirmedRoute = ReservationConfirmedRouteImport.update({
+  id: '/reservation-confirmed',
+  path: '/reservation-confirmed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReserveRoute = ReserveRouteImport.update({
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
+  '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/flow/$method': typeof FlowMethodRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
+  '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/flow/$method': typeof FlowMethodRoute
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
+  '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/flow/$method': typeof FlowMethodRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/privacy'
+    | '/reservation-confirmed'
     | '/reserve'
     | '/terms'
     | '/flow/$method'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/privacy'
+    | '/reservation-confirmed'
     | '/reserve'
     | '/terms'
     | '/flow/$method'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/privacy'
+    | '/reservation-confirmed'
     | '/reserve'
     | '/terms'
     | '/flow/$method'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReservationConfirmedRoute: typeof ReservationConfirmedRoute
   ReserveRoute: typeof ReserveRoute
   TermsRoute: typeof TermsRoute
   FlowMethodRoute: typeof FlowMethodRoute
@@ -273,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reservation-confirmed': {
+      id: '/reservation-confirmed'
+      path: '/reservation-confirmed'
+      fullPath: '/reservation-confirmed'
+      preLoaderRoute: typeof ReservationConfirmedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reserve': {
@@ -361,6 +381,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   PrivacyRoute: PrivacyRoute,
+  ReservationConfirmedRoute: ReservationConfirmedRoute,
   ReserveRoute: ReserveRoute,
   TermsRoute: TermsRoute,
   FlowMethodRoute: FlowMethodRoute,
@@ -376,13 +397,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
