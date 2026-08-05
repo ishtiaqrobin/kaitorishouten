@@ -162,26 +162,59 @@ function ReservePage() {
                 toast.error("Add at least one item before submitting.");
                 return;
               }
-              setSubmitted(true);
+              const form = event.currentTarget;
+              const data = new FormData(form);
+              const items = lines.flatMap((line) => {
+                const product = getProduct(line.productId);
+                if (!product) return [];
+                return [
+                  {
+                    productId: line.productId,
+                    name: product.name,
+                    condition: line.condition,
+                    quantity: line.quantity,
+                    lineTotal: product.prices[line.condition] * line.quantity,
+                  },
+                ];
+              });
+              saveReservationRequest({
+                reference: makeReference(),
+                createdAt: new Date().toISOString(),
+                name: String(data.get("name") ?? ""),
+                email: String(data.get("email") ?? ""),
+                phone: String(data.get("phone") ?? ""),
+                method,
+                preferredDate: preferredDate ? preferredDate.toISOString() : null,
+                timeSlot,
+                notes: String(data.get("notes") ?? ""),
+                items,
+                total,
+              });
+              clear();
+              toast.success("Reservation request sent.");
+              navigate({ to: "/reservation-confirmed" });
             }}
           >
             <h2 className="text-base font-bold">Your details</h2>
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="name">Full name</Label>
-                <Input id="name" required placeholder="Taro Yamada" />
+                <Input id="name" name="name" required placeholder="Taro Yamada" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" required placeholder="taro@example.com" />
+                <Input id="email" name="email" type="email" required placeholder="taro@example.com" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="phone">Phone</Label>
-                <Input id="phone" required placeholder="090-1234-5678" />
+                <Input id="phone" name="phone" required placeholder="090-1234-5678" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="method">Buyback method</Label>
-                <Select defaultValue="mail">
+                <Select
+                  value={method}
+                  onValueChange={(v) => setMethod(v as ReservationRequest["method"])}
+                >
                   <SelectTrigger id="method">
                     <SelectValue />
                   </SelectTrigger>
@@ -192,15 +225,61 @@ function ReservePage() {
                   </SelectContent>
                 </Select>
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="date">Preferred date</Label>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      id="date"
+                      type="button"
+                      variant="outline"
+                      className={cn(
+                        "w-full justify-start text-left font-normal",
+                        !preferredDate && "text-muted-foreground",
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {preferredDate ? format(preferredDate, "PPP") : "Pick a date"}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={preferredDate}
+                      onSelect={setPreferredDate}
+                      disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                      initialFocus
+                      className={cn("p-3 pointer-events-auto")}
+                    />
+                  </PopoverContent>
+                </Popover>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="slot">Preferred time</Label>
+                <Select value={timeSlot} onValueChange={setTimeSlot}>
+                  <SelectTrigger id="slot">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {timeSlots.map((slot) => (
+                      <SelectItem key={slot} value={slot}>
+                        {slot}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="notes">Notes for the assessor</Label>
               <Textarea
                 id="notes"
+                name="notes"
                 rows={4}
                 placeholder="Anything we should know: accessories included, known faults, preferred collection date."
               />
             </div>
+
             <Button type="submit" size="lg" className="w-full sm:w-auto">
               Submit reservation
             </Button>
