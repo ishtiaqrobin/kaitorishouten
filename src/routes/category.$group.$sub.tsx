@@ -193,7 +193,7 @@ function SubcategoryPage() {
                 key={n}
                 onClick={() => setPage(n)}
                 className={`h-9 w-9 rounded-md border text-sm ${
-                  n === page
+                  n === safePage
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border hover:border-primary"
                 }`}
