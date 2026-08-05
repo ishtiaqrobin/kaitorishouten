@@ -8,8 +8,11 @@ export type ReservationRequestItem = {
   lineTotal: number;
 };
 
+export type ReservationStatus = "active" | "cancelled";
+
 export type ReservationRequest = {
   reference: string;
+  status?: ReservationStatus;
   createdAt: string;
   name: string;
   email: string;
