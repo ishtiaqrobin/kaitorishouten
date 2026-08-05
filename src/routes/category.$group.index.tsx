@@ -74,7 +74,7 @@ function CategoryGroupPage() {
 
         <div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {group.subcategories.map((sub) => (
+            {group.subcategories.map((sub: Subcategory) => (
               <Link
                 key={sub.slug}
                 to="/category/$group/$sub"
