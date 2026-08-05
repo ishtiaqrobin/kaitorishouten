@@ -1,12 +1,15 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { format } from "date-fns";
+import { CalendarIcon, Minus, Plus, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -17,6 +20,14 @@ import {
 import { useReservation } from "@/components/reservation-context";
 import { conditionLabels, formatYen, getProduct } from "@/data/catalog";
 import { productImage } from "@/lib/images";
+import { cn } from "@/lib/utils";
+import {
+  makeReference,
+  saveReservationRequest,
+  timeSlots,
+  type ReservationRequest,
+} from "@/lib/reservation-request";
+
 
 export const Route = createFileRoute("/reserve")({
   head: () => ({
