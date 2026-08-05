@@ -113,11 +113,25 @@ function CategoryGroupPage() {
           <h2 className="mb-6 mt-12 text-lg font-bold">
             All {group.name.toLowerCase()} prices ({items.length})
           </h2>
+          <div className="mb-6">
+            <ProductFilters
+              items={base}
+              value={filters}
+              onChange={setFilters}
+              resultCount={items.length}
+            />
+          </div>
           <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+          {items.length === 0 && (
+            <p className="rounded-lg border border-border p-8 text-center text-sm text-muted-foreground">
+              No models match these filters.
+            </p>
+          )}
+
         </div>
       </div>
     </>
