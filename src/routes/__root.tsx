@@ -81,15 +81,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kaitori Shouten | Phone, Electronics & Whisky Buyback" },
+      { title: "Kaitori Shouten | Phone, Console & Whisky Buyback in Tokyo" },
       {
         name: "description",
         content:
-          "Free assessments, cash on the spot in Tokyo and nationwide mail-in buyback for phones, consoles, cameras and whisky.",
+          "Check buyback prices for iPhone, Android, consoles, cameras and whisky. Free assessment, cash on the spot in Tokyo, free mail-in service nationwide.",
       },
       { name: "author", content: "Kaitori Shouten" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Kaitori Shouten | Phone, Console & Whisky Buyback in Tokyo" },
+      { name: "twitter:title", content: "Kaitori Shouten | Phone, Console & Whisky Buyback in Tokyo" },
+      { property: "og:description", content: "Check buyback prices for iPhone, Android, consoles, cameras and whisky. Free assessment, cash on the spot in Tokyo, free mail-in service nationwide." },
+      { name: "twitter:description", content: "Check buyback prices for iPhone, Android, consoles, cameras and whisky. Free assessment, cash on the spot in Tokyo, free mail-in service nationwide." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9b90b511-da1a-43cb-8079-b233a895c732/id-preview-c1e29c17--e8c0a354-a8e1-41be-99b2-a7f136f1425a.lovable.app-1785923030720.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9b90b511-da1a-43cb-8079-b233a895c732/id-preview-c1e29c17--e8c0a354-a8e1-41be-99b2-a7f136f1425a.lovable.app-1785923030720.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

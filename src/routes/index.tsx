@@ -27,11 +27,11 @@ export const Route = createFileRoute("/")({
         content:
           "Check buyback prices for iPhone, Android, consoles, cameras and whisky. Free assessment, cash on the spot in Tokyo, free mail-in service nationwide.",
       },
-      { property: "og:title", content: "Kaitori Shouten | Buyback prices you can check online" },
+      { property: "og:title", content: "Kaitori Shouten | Phone, Console & Whisky Buyback in Tokyo" },
       {
         property: "og:description",
         content:
-          "Free assessment, cash on the spot at four Tokyo counters and Tokyo prices nationwide by mail-in.",
+          "Check buyback prices for iPhone, Android, consoles, cameras and whisky. Free assessment, cash on the spot in Tokyo, free mail-in service nationwide.",
       },
     ],
   }),
