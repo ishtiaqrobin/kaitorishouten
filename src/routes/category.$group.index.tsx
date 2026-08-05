@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageHeader } from "@/components/page-header";
 import { ProductCard } from "@/components/product-card";
-import { categoryGroups, getGroup, productsIn } from "@/data/catalog";
+import { categoryGroups, getGroup, productsIn, type Subcategory } from "@/data/catalog";
 import { tileImages } from "@/lib/images";
 
 export const Route = createFileRoute("/category/$group/")({
