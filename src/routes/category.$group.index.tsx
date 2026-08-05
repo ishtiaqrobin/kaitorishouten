@@ -29,7 +29,13 @@ export const Route = createFileRoute("/category/$group/")({
 
 function CategoryGroupPage() {
   const { group } = Route.useLoaderData();
-  const items = productsIn(group.slug);
+  const base = useMemo(() => productsIn(group.slug), [group.slug]);
+  const [filters, setFilters] = useState<ProductFilterState>(() => defaultFilters(base));
+
+  useEffect(() => setFilters(defaultFilters(base)), [base]);
+
+  const items = useMemo(() => applyFilters(base, filters), [base, filters]);
+
 
   return (
     <>
