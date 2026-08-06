@@ -286,7 +286,11 @@ function ReservePage() {
             <p className="text-xs text-muted-foreground">
               Demo site. No data is transmitted or stored anywhere. Already booked?{" "}
               <Link to="/manage-reservation" className="underline hover:text-primary">
-                Change or cancel your reservation
+                Change or cancel
+              </Link>
+              {" or "}
+              <Link to="/reservation-status" className="underline hover:text-primary">
+                track status
               </Link>
               .
             </p>
