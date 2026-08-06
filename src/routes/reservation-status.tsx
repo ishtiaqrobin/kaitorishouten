@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { format } from "date-fns";
-import { Search, Package, PenLine, XCircle, Clock } from "lucide-react";
+import { Search, Package, PenLine, XCircle, Clock, Download } from "lucide-react";
+import { downloadReservationPdf } from "@/lib/reservation-pdf";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -217,6 +218,10 @@ function ReservationStatusPage() {
             </section>
 
             <div className="flex flex-wrap gap-3">
+              <Button variant="secondary" onClick={() => downloadReservationPdf(request)}>
+                <Download className="mr-2 h-4 w-4" />
+                Download PDF
+              </Button>
               {request.status !== "cancelled" && (
                 <Button asChild>
                   <Link to="/manage-reservation">Change or cancel this reservation</Link>

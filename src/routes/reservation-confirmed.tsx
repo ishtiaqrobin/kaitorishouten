@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Download } from "lucide-react";
+import { downloadReservationPdf } from "@/lib/reservation-pdf";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { conditionLabels, formatYen } from "@/data/catalog";
@@ -143,6 +144,10 @@ function ReservationConfirmedPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
+          <Button variant="secondary" onClick={() => downloadReservationPdf(request)}>
+            <Download className="mr-2 h-4 w-4" />
+            Download PDF
+          </Button>
           <Button asChild>
             <Link to="/manage-reservation">Change or cancel this reservation</Link>
           </Button>
