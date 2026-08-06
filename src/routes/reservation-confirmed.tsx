@@ -147,6 +147,9 @@ function ReservationConfirmedPage() {
             <Link to="/manage-reservation">Change or cancel this reservation</Link>
           </Button>
           <Button asChild variant="outline">
+            <Link to="/reservation-status">Track status</Link>
+          </Button>
+          <Button asChild variant="outline">
             <Link to="/">Back to home</Link>
           </Button>
           <Button asChild variant="outline">

@@ -8,7 +8,7 @@ export type ReservationRequestItem = {
   lineTotal: number;
 };
 
-export type ReservationStatus = "active" | "cancelled";
+export type ReservationStatus = "pending" | "edited" | "cancelled";
 
 export type ReservationRequest = {
   reference: string;
@@ -59,7 +59,7 @@ function writeStore(store: Record<string, ReservationRequest>) {
 }
 
 export function saveReservationRequest(request: ReservationRequest) {
-  const record: ReservationRequest = { status: "active", ...request };
+  const record: ReservationRequest = { status: "pending", ...request };
   try {
     window.sessionStorage.setItem(KEY, JSON.stringify(record));
   } catch {
@@ -94,7 +94,12 @@ export function updateReservationRequest(
   const key = reference.trim().toUpperCase();
   const existing = store[key];
   if (!existing) return null;
-  const updated = { ...existing, ...patch, reference: existing.reference };
+  const updated: ReservationRequest = {
+    ...existing,
+    ...patch,
+    reference: existing.reference,
+    status: patch.status ?? "edited",
+  };
   store[key] = updated;
   writeStore(store);
   syncSession(updated);

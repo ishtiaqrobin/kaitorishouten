@@ -16,6 +16,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ManageReservationRouteImport } from './routes/manage-reservation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReservationConfirmedRouteImport } from './routes/reservation-confirmed'
+import { Route as ReservationStatusRouteImport } from './routes/reservation-status'
 import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
@@ -61,6 +62,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ReservationConfirmedRoute = ReservationConfirmedRouteImport.update({
   id: '/reservation-confirmed',
   path: '/reservation-confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReservationStatusRoute = ReservationStatusRouteImport.update({
+  id: '/reservation-status',
+  path: '/reservation-status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReserveRoute = ReserveRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
+  '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/flow/$method': typeof FlowMethodRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
+  '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/flow/$method': typeof FlowMethodRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
+  '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/flow/$method': typeof FlowMethodRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
+    | '/reservation-status'
     | '/reserve'
     | '/terms'
     | '/flow/$method'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
+    | '/reservation-status'
     | '/reserve'
     | '/terms'
     | '/flow/$method'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
+    | '/reservation-status'
     | '/reserve'
     | '/terms'
     | '/flow/$method'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   ManageReservationRoute: typeof ManageReservationRoute
   PrivacyRoute: typeof PrivacyRoute
   ReservationConfirmedRoute: typeof ReservationConfirmedRoute
+  ReservationStatusRoute: typeof ReservationStatusRoute
   ReserveRoute: typeof ReserveRoute
   TermsRoute: typeof TermsRoute
   FlowMethodRoute: typeof FlowMethodRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/reservation-confirmed'
       fullPath: '/reservation-confirmed'
       preLoaderRoute: typeof ReservationConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reservation-status': {
+      id: '/reservation-status'
+      path: '/reservation-status'
+      fullPath: '/reservation-status'
+      preLoaderRoute: typeof ReservationStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reserve': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   ManageReservationRoute: ManageReservationRoute,
   PrivacyRoute: PrivacyRoute,
   ReservationConfirmedRoute: ReservationConfirmedRoute,
+  ReservationStatusRoute: ReservationStatusRoute,
   ReserveRoute: ReserveRoute,
   TermsRoute: TermsRoute,
   FlowMethodRoute: FlowMethodRoute,
@@ -418,13 +439,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
