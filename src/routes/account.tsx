@@ -59,9 +59,10 @@ function AccountLayout() {
         <aside className="h-fit rounded-lg border border-border bg-card p-2">
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => {
-              const active = item.exact
-                ? pathname === item.to
-                : pathname.startsWith(item.to);
+              const active =
+                "exact" in item && item.exact
+                  ? pathname === item.to
+                  : pathname.startsWith(item.to);
               return (
                 <Link
                   key={item.to}
