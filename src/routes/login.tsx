@@ -55,9 +55,9 @@ function LoginPage() {
     void router.navigate({ to: "/account" });
   }
 
-  function fill(index: number) {
-    setEmail(demoAccounts[index].email);
-    setPassword(demoAccounts[index].password);
+  function fill(account: { email: string; password: string }) {
+    setEmail(account.email);
+    setPassword(account.password);
     setError("");
   }
 

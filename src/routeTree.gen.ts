@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ManageReservationRouteImport } from './routes/manage-reservation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReservationConfirmedRouteImport } from './routes/reservation-confirmed'
@@ -47,6 +48,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManageReservationRoute = ManageReservationRouteImport.update({
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/contact'
     | '/faq'
+    | '/login'
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/contact'
     | '/faq'
+    | '/login'
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/contact'
     | '/faq'
+    | '/login'
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
@@ -260,6 +272,7 @@ export interface RootRouteChildren {
   CompanyRoute: typeof CompanyRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  LoginRoute: typeof LoginRoute
   ManageReservationRoute: typeof ManageReservationRoute
   PrivacyRoute: typeof PrivacyRoute
   ReservationConfirmedRoute: typeof ReservationConfirmedRoute
@@ -305,6 +318,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manage-reservation': {
@@ -420,6 +440,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyRoute: CompanyRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  LoginRoute: LoginRoute,
   ManageReservationRoute: ManageReservationRoute,
   PrivacyRoute: PrivacyRoute,
   ReservationConfirmedRoute: ReservationConfirmedRoute,
@@ -439,13 +460,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
