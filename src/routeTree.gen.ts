@@ -21,6 +21,7 @@ import { Route as ReservationConfirmedRouteImport } from './routes/reservation-c
 import { Route as ReservationStatusRouteImport } from './routes/reservation-status'
 import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
 import { Route as HelpDocRouteImport } from './routes/help.$doc'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -91,6 +92,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountRoute,
+} as any)
 const FlowMethodRoute = FlowMethodRouteImport.update({
   id: '/flow/$method',
   path: '/flow/$method',
@@ -139,7 +145,7 @@ const CategoryGroupSubRoute = CategoryGroupSubRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
+  '/account': typeof AccountRouteWithChildren
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/news/$id': typeof NewsIdRoute
   '/product/$id': typeof ProductIdRoute
   '/shops/$id': typeof ShopsIdRoute
+  '/account/': typeof AccountIndexRoute
   '/news/': typeof NewsIndexRoute
   '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
@@ -162,7 +169,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -178,6 +184,7 @@ export interface FileRoutesByTo {
   '/news/$id': typeof NewsIdRoute
   '/product/$id': typeof ProductIdRoute
   '/shops/$id': typeof ShopsIdRoute
+  '/account': typeof AccountIndexRoute
   '/news': typeof NewsIndexRoute
   '/shops': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
@@ -186,7 +193,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
+  '/account': typeof AccountRouteWithChildren
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -202,6 +209,7 @@ export interface FileRoutesById {
   '/news/$id': typeof NewsIdRoute
   '/product/$id': typeof ProductIdRoute
   '/shops/$id': typeof ShopsIdRoute
+  '/account/': typeof AccountIndexRoute
   '/news/': typeof NewsIndexRoute
   '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
@@ -227,6 +235,7 @@ export interface FileRouteTypes {
     | '/news/$id'
     | '/product/$id'
     | '/shops/$id'
+    | '/account/'
     | '/news/'
     | '/shops/'
     | '/category/$group/$sub'
@@ -234,7 +243,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/account'
     | '/company'
     | '/contact'
     | '/faq'
@@ -250,6 +258,7 @@ export interface FileRouteTypes {
     | '/news/$id'
     | '/product/$id'
     | '/shops/$id'
+    | '/account'
     | '/news'
     | '/shops'
     | '/category/$group/$sub'
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/news/$id'
     | '/product/$id'
     | '/shops/$id'
+    | '/account/'
     | '/news/'
     | '/shops/'
     | '/category/$group/$sub'
@@ -281,7 +291,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccountRoute: typeof AccountRoute
+  AccountRoute: typeof AccountRouteWithChildren
   CompanyRoute: typeof CompanyRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
@@ -389,6 +399,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/': {
+      id: '/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/flow/$method': {
       id: '/flow/$method'
       path: '/flow/$method'
@@ -455,9 +472,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AccountRouteChildren {
+  AccountIndexRoute: typeof AccountIndexRoute
+}
+
+const AccountRouteChildren: AccountRouteChildren = {
+  AccountIndexRoute: AccountIndexRoute,
+}
+
+const AccountRouteWithChildren =
+  AccountRoute._addFileChildren(AccountRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccountRoute: AccountRoute,
+  AccountRoute: AccountRouteWithChildren,
   CompanyRoute: CompanyRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
