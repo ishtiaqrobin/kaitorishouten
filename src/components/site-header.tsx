@@ -220,6 +220,12 @@ export function SiteHeader() {
                   <Link to="/reserve" className="border-b border-border py-2 text-sm">
                     My reservation
                   </Link>
+                  <Link to="/account" className="border-b border-border py-2 text-sm">
+                    My account
+                  </Link>
+                  <Link to="/login" className="border-b border-border py-2 text-sm">
+                    Sign in
+                  </Link>
                 </div>
               </div>
             </SheetContent>
