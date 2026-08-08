@@ -14,8 +14,56 @@ import { categoryGroups } from "@/data/catalog";
 import { flows } from "@/data/site";
 import { useReservation } from "@/components/reservation-context";
 import { PhoneDialog } from "@/components/phone-dialog";
+import { useAuth } from "@/components/auth-context";
 
 const flowList = [flows.store, flows.mail, flows.corporate];
+
+function AccountMenu() {
+  const { user, signOut } = useAuth();
+
+  if (!user) {
+    return (
+      <Link
+        to="/login"
+        className="hidden h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary sm:inline-flex"
+        aria-label="Sign in"
+      >
+        <User className="h-5 w-5" />
+      </Link>
+    );
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          className="hidden h-10 items-center gap-2 rounded-md px-2 text-sm font-medium text-muted-foreground hover:text-primary sm:inline-flex"
+          aria-label="Account menu"
+        >
+          <User className="h-5 w-5" />
+          <span className="hidden md:inline">{user.name.split(" ")[0]}</span>
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+        <DropdownMenuItem asChild>
+          <Link to="/account">Dashboard</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/account/orders">My orders</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/account/payments">Payment history</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/account/profile">Profile</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => signOut()}>Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 
 export function SiteHeader() {
   const { count } = useReservation();
