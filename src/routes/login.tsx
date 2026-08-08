@@ -124,11 +124,11 @@ function LoginPage() {
             <CardDescription>Click to fill the form.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {demoAccounts.map((account, index) => (
+            {demoAccounts.map((account) => (
               <button
                 key={account.email}
                 type="button"
-                onClick={() => fill(index)}
+                onClick={() => fill(account)}
                 className="w-full rounded-md border border-border bg-background p-3 text-left text-sm transition-colors hover:border-primary"
               >
                 <span className="block font-medium">{account.name}</span>
