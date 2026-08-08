@@ -1,0 +1,76 @@
+export type DemoUser = {
+  email: string;
+  name: string;
+  phone: string;
+  address: string;
+  memberSince: string;
+  tier: "Standard" | "Gold" | "Platinum";
+};
+
+export type DemoAccount = DemoUser & { password: string };
+
+/**
+ * Demo-only credentials. This is a front-end prototype: no real authentication,
+ * no server, no secure storage. Do not use this pattern for real accounts.
+ */
+export const demoAccounts: DemoAccount[] = [
+  {
+    email: "customer@kaitori.jp",
+    password: "demo1234",
+    name: "Hana Sato",
+    phone: "080-1234-5678",
+    address: "2-1-14 Akabane, Kita-ku, Tokyo 115-0045",
+    memberSince: "2023-04-18",
+    tier: "Gold",
+  },
+  {
+    email: "guest@kaitori.jp",
+    password: "guest1234",
+    name: "Kenji Mori",
+    phone: "090-8765-4321",
+    address: "1-12-7 Hyakunincho, Shinjuku-ku, Tokyo 169-0073",
+    memberSince: "2025-11-02",
+    tier: "Standard",
+  },
+];
+
+const KEY = "kaitori-demo-session";
+
+export function signInDemo(email: string, password: string): DemoUser | null {
+  const match = demoAccounts.find(
+    (account) =>
+      account.email.toLowerCase() === email.trim().toLowerCase() &&
+      account.password === password,
+  );
+  if (!match) return null;
+  const { password: _password, ...user } = match;
+  writeSession(user);
+  return user;
+}
+
+export function writeSession(user: DemoUser) {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(user));
+    window.dispatchEvent(new Event("kaitori-auth-change"));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function readSession(): DemoUser | null {
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    return raw ? (JSON.parse(raw) as DemoUser) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function signOutDemo() {
+  try {
+    window.localStorage.removeItem(KEY);
+    window.dispatchEvent(new Event("kaitori-auth-change"));
+  } catch {
+    /* ignore */
+  }
+}
