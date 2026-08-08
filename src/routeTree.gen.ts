@@ -26,6 +26,7 @@ import { Route as AccountNotificationsRouteImport } from './routes/account.notif
 import { Route as AccountOrdersRouteImport } from './routes/account.orders'
 import { Route as AccountPaymentsRouteImport } from './routes/account.payments'
 import { Route as AccountProfileRouteImport } from './routes/account.profile'
+import { Route as AccountReservationsRouteImport } from './routes/account.reservations'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
 import { Route as HelpDocRouteImport } from './routes/help.$doc'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -121,6 +122,11 @@ const AccountProfileRoute = AccountProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AccountRoute,
 } as any)
+const AccountReservationsRoute = AccountReservationsRouteImport.update({
+  id: '/reservations',
+  path: '/reservations',
+  getParentRoute: () => AccountRoute,
+} as any)
 const FlowMethodRoute = FlowMethodRouteImport.update({
   id: '/flow/$method',
   path: '/flow/$method',
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/account/orders': typeof AccountOrdersRoute
   '/account/payments': typeof AccountPaymentsRoute
   '/account/profile': typeof AccountProfileRoute
+  '/account/reservations': typeof AccountReservationsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/account/orders': typeof AccountOrdersRoute
   '/account/payments': typeof AccountPaymentsRoute
   '/account/profile': typeof AccountProfileRoute
+  '/account/reservations': typeof AccountReservationsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -240,6 +248,7 @@ export interface FileRoutesById {
   '/account/orders': typeof AccountOrdersRoute
   '/account/payments': typeof AccountPaymentsRoute
   '/account/profile': typeof AccountProfileRoute
+  '/account/reservations': typeof AccountReservationsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -270,6 +279,7 @@ export interface FileRouteTypes {
     | '/account/orders'
     | '/account/payments'
     | '/account/profile'
+    | '/account/reservations'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/account/orders'
     | '/account/payments'
     | '/account/profile'
+    | '/account/reservations'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/account/orders'
     | '/account/payments'
     | '/account/profile'
+    | '/account/reservations'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -482,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountProfileRouteImport
       parentRoute: typeof AccountRoute
     }
+    '/account/reservations': {
+      id: '/account/reservations'
+      path: '/reservations'
+      fullPath: '/account/reservations'
+      preLoaderRoute: typeof AccountReservationsRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/flow/$method': {
       id: '/flow/$method'
       path: '/flow/$method'
@@ -553,6 +572,7 @@ interface AccountRouteChildren {
   AccountOrdersRoute: typeof AccountOrdersRoute
   AccountPaymentsRoute: typeof AccountPaymentsRoute
   AccountProfileRoute: typeof AccountProfileRoute
+  AccountReservationsRoute: typeof AccountReservationsRoute
   AccountIndexRoute: typeof AccountIndexRoute
 }
 
@@ -561,6 +581,7 @@ const AccountRouteChildren: AccountRouteChildren = {
   AccountOrdersRoute: AccountOrdersRoute,
   AccountPaymentsRoute: AccountPaymentsRoute,
   AccountProfileRoute: AccountProfileRoute,
+  AccountReservationsRoute: AccountReservationsRoute,
   AccountIndexRoute: AccountIndexRoute,
 }
 
