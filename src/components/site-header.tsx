@@ -108,13 +108,8 @@ export function SiteHeader() {
               <Phone className="h-5 w-5" />
             </button>
           </PhoneDialog>
-          <Link
-            to="/company"
-            className="hidden h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary sm:inline-flex"
-            aria-label="Company information"
-          >
-            <User className="h-5 w-5" />
-          </Link>
+          <AccountMenu />
+
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
