@@ -39,9 +39,10 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  if (user) {
-    void navigate({ to: "/account", replace: true });
-  }
+  useEffect(() => {
+    if (user) void navigate({ to: "/account", replace: true });
+  }, [user, navigate]);
+
 
   function onSubmit(event: React.FormEvent) {
     event.preventDefault();
