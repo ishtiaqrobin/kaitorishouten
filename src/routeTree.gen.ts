@@ -10,15 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ManageReservationRouteImport } from './routes/manage-reservation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReservationConfirmedRouteImport } from './routes/reservation-confirmed'
 import { Route as ReservationStatusRouteImport } from './routes/reservation-status'
 import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountNotificationsRouteImport } from './routes/account.notifications'
+import { Route as AccountOrdersRouteImport } from './routes/account.orders'
+import { Route as AccountPaymentsRouteImport } from './routes/account.payments'
+import { Route as AccountProfileRouteImport } from './routes/account.profile'
+import { Route as AccountReservationsRouteImport } from './routes/account.reservations'
+import { Route as AccountSettingsRouteImport } from './routes/account.settings'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
 import { Route as HelpDocRouteImport } from './routes/help.$doc'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -34,6 +43,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CompanyRoute = CompanyRouteImport.update({
   id: '/company',
   path: '/company',
@@ -47,6 +61,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManageReservationRoute = ManageReservationRouteImport.update({
@@ -78,6 +97,41 @@ const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountNotificationsRoute = AccountNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountOrdersRoute = AccountOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountPaymentsRoute = AccountPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountProfileRoute = AccountProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountReservationsRoute = AccountReservationsRouteImport.update({
+  id: '/reservations',
+  path: '/reservations',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountSettingsRoute = AccountSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AccountRoute,
 } as any)
 const FlowMethodRoute = FlowMethodRouteImport.update({
   id: '/flow/$method',
@@ -127,20 +181,29 @@ const CategoryGroupSubRoute = CategoryGroupSubRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRouteWithChildren
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/orders': typeof AccountOrdersRoute
+  '/account/payments': typeof AccountPaymentsRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reservations': typeof AccountReservationsRoute
+  '/account/settings': typeof AccountSettingsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
   '/product/$id': typeof ProductIdRoute
   '/shops/$id': typeof ShopsIdRoute
+  '/account/': typeof AccountIndexRoute
   '/news/': typeof NewsIndexRoute
   '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
@@ -151,17 +214,25 @@ export interface FileRoutesByTo {
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/orders': typeof AccountOrdersRoute
+  '/account/payments': typeof AccountPaymentsRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reservations': typeof AccountReservationsRoute
+  '/account/settings': typeof AccountSettingsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
   '/product/$id': typeof ProductIdRoute
   '/shops/$id': typeof ShopsIdRoute
+  '/account': typeof AccountIndexRoute
   '/news': typeof NewsIndexRoute
   '/shops': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
@@ -170,20 +241,29 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRouteWithChildren
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/manage-reservation': typeof ManageReservationRoute
   '/privacy': typeof PrivacyRoute
   '/reservation-confirmed': typeof ReservationConfirmedRoute
   '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/orders': typeof AccountOrdersRoute
+  '/account/payments': typeof AccountPaymentsRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reservations': typeof AccountReservationsRoute
+  '/account/settings': typeof AccountSettingsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
   '/product/$id': typeof ProductIdRoute
   '/shops/$id': typeof ShopsIdRoute
+  '/account/': typeof AccountIndexRoute
   '/news/': typeof NewsIndexRoute
   '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
@@ -193,20 +273,29 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/company'
     | '/contact'
     | '/faq'
+    | '/login'
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
     | '/reservation-status'
     | '/reserve'
     | '/terms'
+    | '/account/notifications'
+    | '/account/orders'
+    | '/account/payments'
+    | '/account/profile'
+    | '/account/reservations'
+    | '/account/settings'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
     | '/product/$id'
     | '/shops/$id'
+    | '/account/'
     | '/news/'
     | '/shops/'
     | '/category/$group/$sub'
@@ -217,17 +306,25 @@ export interface FileRouteTypes {
     | '/company'
     | '/contact'
     | '/faq'
+    | '/login'
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
     | '/reservation-status'
     | '/reserve'
     | '/terms'
+    | '/account/notifications'
+    | '/account/orders'
+    | '/account/payments'
+    | '/account/profile'
+    | '/account/reservations'
+    | '/account/settings'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
     | '/product/$id'
     | '/shops/$id'
+    | '/account'
     | '/news'
     | '/shops'
     | '/category/$group/$sub'
@@ -235,20 +332,29 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
     | '/company'
     | '/contact'
     | '/faq'
+    | '/login'
     | '/manage-reservation'
     | '/privacy'
     | '/reservation-confirmed'
     | '/reservation-status'
     | '/reserve'
     | '/terms'
+    | '/account/notifications'
+    | '/account/orders'
+    | '/account/payments'
+    | '/account/profile'
+    | '/account/reservations'
+    | '/account/settings'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
     | '/product/$id'
     | '/shops/$id'
+    | '/account/'
     | '/news/'
     | '/shops/'
     | '/category/$group/$sub'
@@ -257,9 +363,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRouteWithChildren
   CompanyRoute: typeof CompanyRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  LoginRoute: typeof LoginRoute
   ManageReservationRoute: typeof ManageReservationRoute
   PrivacyRoute: typeof PrivacyRoute
   ReservationConfirmedRoute: typeof ReservationConfirmedRoute
@@ -286,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/company': {
       id: '/company'
       path: '/company'
@@ -305,6 +420,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manage-reservation': {
@@ -348,6 +470,55 @@ declare module '@tanstack/react-router' {
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/account/': {
+      id: '/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/notifications': {
+      id: '/account/notifications'
+      path: '/notifications'
+      fullPath: '/account/notifications'
+      preLoaderRoute: typeof AccountNotificationsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/orders': {
+      id: '/account/orders'
+      path: '/orders'
+      fullPath: '/account/orders'
+      preLoaderRoute: typeof AccountOrdersRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/payments': {
+      id: '/account/payments'
+      path: '/payments'
+      fullPath: '/account/payments'
+      preLoaderRoute: typeof AccountPaymentsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/profile': {
+      id: '/account/profile'
+      path: '/profile'
+      fullPath: '/account/profile'
+      preLoaderRoute: typeof AccountProfileRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/reservations': {
+      id: '/account/reservations'
+      path: '/reservations'
+      fullPath: '/account/reservations'
+      preLoaderRoute: typeof AccountReservationsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/settings': {
+      id: '/account/settings'
+      path: '/settings'
+      fullPath: '/account/settings'
+      preLoaderRoute: typeof AccountSettingsRouteImport
+      parentRoute: typeof AccountRoute
     }
     '/flow/$method': {
       id: '/flow/$method'
@@ -415,11 +586,36 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AccountRouteChildren {
+  AccountNotificationsRoute: typeof AccountNotificationsRoute
+  AccountOrdersRoute: typeof AccountOrdersRoute
+  AccountPaymentsRoute: typeof AccountPaymentsRoute
+  AccountProfileRoute: typeof AccountProfileRoute
+  AccountReservationsRoute: typeof AccountReservationsRoute
+  AccountSettingsRoute: typeof AccountSettingsRoute
+  AccountIndexRoute: typeof AccountIndexRoute
+}
+
+const AccountRouteChildren: AccountRouteChildren = {
+  AccountNotificationsRoute: AccountNotificationsRoute,
+  AccountOrdersRoute: AccountOrdersRoute,
+  AccountPaymentsRoute: AccountPaymentsRoute,
+  AccountProfileRoute: AccountProfileRoute,
+  AccountReservationsRoute: AccountReservationsRoute,
+  AccountSettingsRoute: AccountSettingsRoute,
+  AccountIndexRoute: AccountIndexRoute,
+}
+
+const AccountRouteWithChildren =
+  AccountRoute._addFileChildren(AccountRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRouteWithChildren,
   CompanyRoute: CompanyRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  LoginRoute: LoginRoute,
   ManageReservationRoute: ManageReservationRoute,
   PrivacyRoute: PrivacyRoute,
   ReservationConfirmedRoute: ReservationConfirmedRoute,
@@ -439,13 +635,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
