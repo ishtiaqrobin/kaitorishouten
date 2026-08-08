@@ -22,6 +22,7 @@ import { Route as ReservationStatusRouteImport } from './routes/reservation-stat
 import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountProfileRouteImport } from './routes/account.profile'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
 import { Route as HelpDocRouteImport } from './routes/help.$doc'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -97,6 +98,11 @@ const AccountIndexRoute = AccountIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AccountRoute,
 } as any)
+const AccountProfileRoute = AccountProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AccountRoute,
+} as any)
 const FlowMethodRoute = FlowMethodRouteImport.update({
   id: '/flow/$method',
   path: '/flow/$method',
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
+  '/account/profile': typeof AccountProfileRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
+  '/account/profile': typeof AccountProfileRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/reservation-status': typeof ReservationStatusRoute
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
+  '/account/profile': typeof AccountProfileRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/reservation-status'
     | '/reserve'
     | '/terms'
+    | '/account/profile'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/reservation-status'
     | '/reserve'
     | '/terms'
+    | '/account/profile'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/reservation-status'
     | '/reserve'
     | '/terms'
+    | '/account/profile'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -406,6 +418,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountIndexRouteImport
       parentRoute: typeof AccountRoute
     }
+    '/account/profile': {
+      id: '/account/profile'
+      path: '/profile'
+      fullPath: '/account/profile'
+      preLoaderRoute: typeof AccountProfileRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/flow/$method': {
       id: '/flow/$method'
       path: '/flow/$method'
@@ -473,10 +492,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AccountRouteChildren {
+  AccountProfileRoute: typeof AccountProfileRoute
   AccountIndexRoute: typeof AccountIndexRoute
 }
 
 const AccountRouteChildren: AccountRouteChildren = {
+  AccountProfileRoute: AccountProfileRoute,
   AccountIndexRoute: AccountIndexRoute,
 }
 
