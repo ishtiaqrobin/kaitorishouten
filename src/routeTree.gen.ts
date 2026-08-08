@@ -23,6 +23,7 @@ import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as AccountOrdersRouteImport } from './routes/account.orders'
+import { Route as AccountPaymentsRouteImport } from './routes/account.payments'
 import { Route as AccountProfileRouteImport } from './routes/account.profile'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
 import { Route as HelpDocRouteImport } from './routes/help.$doc'
@@ -104,6 +105,11 @@ const AccountOrdersRoute = AccountOrdersRouteImport.update({
   path: '/orders',
   getParentRoute: () => AccountRoute,
 } as any)
+const AccountPaymentsRoute = AccountPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AccountRoute,
+} as any)
 const AccountProfileRoute = AccountProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/account/orders': typeof AccountOrdersRoute
+  '/account/payments': typeof AccountPaymentsRoute
   '/account/profile': typeof AccountProfileRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/account/orders': typeof AccountOrdersRoute
+  '/account/payments': typeof AccountPaymentsRoute
   '/account/profile': typeof AccountProfileRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/reserve': typeof ReserveRoute
   '/terms': typeof TermsRoute
   '/account/orders': typeof AccountOrdersRoute
+  '/account/payments': typeof AccountPaymentsRoute
   '/account/profile': typeof AccountProfileRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/reserve'
     | '/terms'
     | '/account/orders'
+    | '/account/payments'
     | '/account/profile'
     | '/flow/$method'
     | '/help/$doc'
@@ -274,6 +284,7 @@ export interface FileRouteTypes {
     | '/reserve'
     | '/terms'
     | '/account/orders'
+    | '/account/payments'
     | '/account/profile'
     | '/flow/$method'
     | '/help/$doc'
@@ -300,6 +311,7 @@ export interface FileRouteTypes {
     | '/reserve'
     | '/terms'
     | '/account/orders'
+    | '/account/payments'
     | '/account/profile'
     | '/flow/$method'
     | '/help/$doc'
@@ -437,6 +449,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountOrdersRouteImport
       parentRoute: typeof AccountRoute
     }
+    '/account/payments': {
+      id: '/account/payments'
+      path: '/payments'
+      fullPath: '/account/payments'
+      preLoaderRoute: typeof AccountPaymentsRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/account/profile': {
       id: '/account/profile'
       path: '/profile'
@@ -512,12 +531,14 @@ declare module '@tanstack/react-router' {
 
 interface AccountRouteChildren {
   AccountOrdersRoute: typeof AccountOrdersRoute
+  AccountPaymentsRoute: typeof AccountPaymentsRoute
   AccountProfileRoute: typeof AccountProfileRoute
   AccountIndexRoute: typeof AccountIndexRoute
 }
 
 const AccountRouteChildren: AccountRouteChildren = {
   AccountOrdersRoute: AccountOrdersRoute,
+  AccountPaymentsRoute: AccountPaymentsRoute,
   AccountProfileRoute: AccountProfileRoute,
   AccountIndexRoute: AccountIndexRoute,
 }
