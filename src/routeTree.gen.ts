@@ -37,6 +37,7 @@ import { Route as NewsIdRouteImport } from './routes/news.$id'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ShopsIndexRouteImport } from './routes/shops.index'
 import { Route as ShopsIdRouteImport } from './routes/shops.$id'
+import { Route as AdminProductsIndexRouteImport } from './routes/admin.products.index'
 import { Route as CategoryGroupIndexRouteImport } from './routes/category.$group.index'
 import { Route as CategoryGroupSubRouteImport } from './routes/category.$group.$sub'
 
@@ -180,6 +181,11 @@ const ShopsIdRoute = ShopsIdRouteImport.update({
   path: '/shops/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminProductsIndexRoute = AdminProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const CategoryGroupIndexRoute = CategoryGroupIndexRouteImport.update({
   id: '/category/$group/',
   path: '/category/$group/',
@@ -221,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/news/': typeof NewsIndexRoute
   '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
+  '/admin/products/': typeof AdminProductsIndexRoute
   '/category/$group/': typeof CategoryGroupIndexRoute
 }
 export interface FileRoutesByTo {
@@ -251,6 +258,7 @@ export interface FileRoutesByTo {
   '/news': typeof NewsIndexRoute
   '/shops': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
+  '/admin/products': typeof AdminProductsIndexRoute
   '/category/$group': typeof CategoryGroupIndexRoute
 }
 export interface FileRoutesById {
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   '/news/': typeof NewsIndexRoute
   '/shops/': typeof ShopsIndexRoute
   '/category/$group/$sub': typeof CategoryGroupSubRoute
+  '/admin/products/': typeof AdminProductsIndexRoute
   '/category/$group/': typeof CategoryGroupIndexRoute
 }
 export interface FileRouteTypes {
@@ -318,6 +327,7 @@ export interface FileRouteTypes {
     | '/news/'
     | '/shops/'
     | '/category/$group/$sub'
+    | '/admin/products/'
     | '/category/$group/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/shops'
     | '/category/$group/$sub'
+    | '/admin/products'
     | '/category/$group'
   id:
     | '__root__'
@@ -380,6 +391,7 @@ export interface FileRouteTypes {
     | '/news/'
     | '/shops/'
     | '/category/$group/$sub'
+    | '/admin/products/'
     | '/category/$group/'
   fileRoutesById: FileRoutesById
 }
@@ -606,6 +618,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/products/': {
+      id: '/admin/products/'
+      path: '/products'
+      fullPath: '/admin/products/'
+      preLoaderRoute: typeof AdminProductsIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/category/$group/': {
       id: '/category/$group/'
       path: '/category/$group'
@@ -648,10 +667,12 @@ const AccountRouteWithChildren =
 
 interface AdminRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminProductsIndexRoute: typeof AdminProductsIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
+  AdminProductsIndexRoute: AdminProductsIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
