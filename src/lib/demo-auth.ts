@@ -5,6 +5,7 @@ export type DemoUser = {
   address: string;
   memberSince: string;
   tier: "Standard" | "Gold" | "Platinum";
+  role: "customer" | "admin";
 };
 
 export type DemoAccount = DemoUser & { password: string };
@@ -22,6 +23,7 @@ export const demoAccounts: DemoAccount[] = [
     address: "2-1-14 Akabane, Kita-ku, Tokyo 115-0045",
     memberSince: "2023-04-18",
     tier: "Gold",
+    role: "customer",
   },
   {
     email: "guest@kaitori.jp",
@@ -31,6 +33,17 @@ export const demoAccounts: DemoAccount[] = [
     address: "1-12-7 Hyakunincho, Shinjuku-ku, Tokyo 169-0073",
     memberSince: "2025-11-02",
     tier: "Standard",
+    role: "customer",
+  },
+  {
+    email: "admin@kaitori.jp",
+    password: "admin1234",
+    name: "Riku Tanaka",
+    phone: "03-1234-5678",
+    address: "3-2-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005",
+    memberSince: "2021-02-01",
+    tier: "Platinum",
+    role: "admin",
   },
 ];
 
