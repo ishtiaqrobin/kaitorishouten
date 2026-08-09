@@ -32,6 +32,7 @@ import { Route as AccountSettingsRouteImport } from './routes/account.settings'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminBannersRouteImport } from './routes/admin.banners'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
+import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
 import { Route as HelpDocRouteImport } from './routes/help.$doc'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -159,6 +160,11 @@ const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
 const FlowMethodRoute = FlowMethodRouteImport.update({
   id: '/flow/$method',
   path: '/flow/$method',
@@ -237,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/account/settings': typeof AccountSettingsRoute
   '/admin/banners': typeof AdminBannersRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -271,6 +278,7 @@ export interface FileRoutesByTo {
   '/account/settings': typeof AccountSettingsRoute
   '/admin/banners': typeof AdminBannersRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -308,6 +316,7 @@ export interface FileRoutesById {
   '/account/settings': typeof AccountSettingsRoute
   '/admin/banners': typeof AdminBannersRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -346,6 +355,7 @@ export interface FileRouteTypes {
     | '/account/settings'
     | '/admin/banners'
     | '/admin/categories'
+    | '/admin/orders'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -380,6 +390,7 @@ export interface FileRouteTypes {
     | '/account/settings'
     | '/admin/banners'
     | '/admin/categories'
+    | '/admin/orders'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -416,6 +427,7 @@ export interface FileRouteTypes {
     | '/account/settings'
     | '/admin/banners'
     | '/admin/categories'
+    | '/admin/orders'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -619,6 +631,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCategoriesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/flow/$method': {
       id: '/flow/$method'
       path: '/flow/$method'
@@ -725,6 +744,7 @@ const AccountRouteWithChildren =
 interface AdminRouteChildren {
   AdminBannersRoute: typeof AdminBannersRoute
   AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminProductsIdRoute: typeof AdminProductsIdRoute
   AdminProductsIndexRoute: typeof AdminProductsIndexRoute
@@ -733,6 +753,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminBannersRoute: AdminBannersRoute,
   AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminProductsIdRoute: AdminProductsIdRoute,
   AdminProductsIndexRoute: AdminProductsIndexRoute,
