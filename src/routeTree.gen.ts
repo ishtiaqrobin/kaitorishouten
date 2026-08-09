@@ -33,6 +33,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminBannersRouteImport } from './routes/admin.banners'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminReservationsRouteImport } from './routes/admin.reservations'
 import { Route as FlowMethodRouteImport } from './routes/flow.$method'
 import { Route as HelpDocRouteImport } from './routes/help.$doc'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -165,6 +166,11 @@ const AdminOrdersRoute = AdminOrdersRouteImport.update({
   path: '/orders',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminReservationsRoute = AdminReservationsRouteImport.update({
+  id: '/reservations',
+  path: '/reservations',
+  getParentRoute: () => AdminRoute,
+} as any)
 const FlowMethodRoute = FlowMethodRouteImport.update({
   id: '/flow/$method',
   path: '/flow/$method',
@@ -244,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/admin/banners': typeof AdminBannersRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/reservations': typeof AdminReservationsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/admin/banners': typeof AdminBannersRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/reservations': typeof AdminReservationsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -317,6 +325,7 @@ export interface FileRoutesById {
   '/admin/banners': typeof AdminBannersRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/reservations': typeof AdminReservationsRoute
   '/flow/$method': typeof FlowMethodRoute
   '/help/$doc': typeof HelpDocRoute
   '/news/$id': typeof NewsIdRoute
@@ -356,6 +365,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/orders'
+    | '/admin/reservations'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -391,6 +401,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/orders'
+    | '/admin/reservations'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -428,6 +439,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/orders'
+    | '/admin/reservations'
     | '/flow/$method'
     | '/help/$doc'
     | '/news/$id'
@@ -638,6 +650,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/reservations': {
+      id: '/admin/reservations'
+      path: '/reservations'
+      fullPath: '/admin/reservations'
+      preLoaderRoute: typeof AdminReservationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/flow/$method': {
       id: '/flow/$method'
       path: '/flow/$method'
@@ -745,6 +764,7 @@ interface AdminRouteChildren {
   AdminBannersRoute: typeof AdminBannersRoute
   AdminCategoriesRoute: typeof AdminCategoriesRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminReservationsRoute: typeof AdminReservationsRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminProductsIdRoute: typeof AdminProductsIdRoute
   AdminProductsIndexRoute: typeof AdminProductsIndexRoute
@@ -754,6 +774,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminBannersRoute: AdminBannersRoute,
   AdminCategoriesRoute: AdminCategoriesRoute,
   AdminOrdersRoute: AdminOrdersRoute,
+  AdminReservationsRoute: AdminReservationsRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminProductsIdRoute: AdminProductsIdRoute,
   AdminProductsIndexRoute: AdminProductsIndexRoute,
