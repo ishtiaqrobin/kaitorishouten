@@ -46,6 +46,11 @@ function AccountMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+        {user.role === "admin" && (
+          <DropdownMenuItem asChild>
+            <Link to="/admin">Admin console</Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem asChild>
           <Link to="/account">Dashboard</Link>
         </DropdownMenuItem>
