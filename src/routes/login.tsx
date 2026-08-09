@@ -40,7 +40,7 @@ function LoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (user) void navigate({ to: "/account", replace: true });
+    if (user) void navigate({ to: user.role === "admin" ? "/admin" : "/account", replace: true });
   }, [user, navigate]);
 
 
@@ -53,7 +53,7 @@ function LoginPage() {
     }
     setError("");
     toast.success(`Welcome back, ${result.name}`);
-    void router.navigate({ to: "/account" });
+    void router.navigate({ to: result.role === "admin" ? "/admin" : "/account" });
   }
 
   function fill(account: { email: string; password: string }) {
