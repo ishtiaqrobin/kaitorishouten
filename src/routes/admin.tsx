@@ -39,14 +39,22 @@ function AdminLayout() {
   const { user, ready, signOut } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const allowed = canAccessAdminPath(user?.role, pathname);
 
   useEffect(() => {
     if (!ready) return;
-    if (!user) void navigate({ to: "/login", replace: true });
-    else if (user.role !== "admin") void navigate({ to: "/account", replace: true });
-  }, [ready, user, navigate]);
+    if (!user) {
+      void navigate({ to: "/login", replace: true });
+      return;
+    }
+    if (!canAccessAdminConsole(user.role)) {
+      void navigate({ to: "/account", replace: true });
+      return;
+    }
+    if (!allowed) void navigate({ to: landingPathFor(user.role), replace: true });
+  }, [ready, user, allowed, navigate]);
 
-  if (!ready || !user || user.role !== "admin") {
+  if (!ready || !user || !canAccessAdminConsole(user.role) || !allowed) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 text-center text-sm text-muted-foreground">
         Checking admin access…
