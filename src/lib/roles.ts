@@ -16,7 +16,9 @@ export const adminRoutePermissions = [
   { path: "/admin/reservations", roles: ["owner", "admin"] },
   { path: "/admin/customers", roles: ["owner", "admin"] },
   { path: "/admin/reports", roles: ["owner"] },
+  { path: "/admin/users", roles: ["owner"] },
   { path: "/admin/settings", roles: ["owner"] },
+
 ] as const satisfies ReadonlyArray<{ path: string; roles: readonly Role[] }>;
 
 export type AdminPath = (typeof adminRoutePermissions)[number]["path"];
