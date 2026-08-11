@@ -11,6 +11,7 @@ import {
   ShoppingCart,
   Tags,
   Users,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -37,6 +38,7 @@ const navItems = [
   { to: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { to: "/admin/reservations", label: "Reservations", icon: CalendarClock },
   { to: "/admin/customers", label: "Customers", icon: Users },
+  { to: "/admin/users", label: "Users & roles", icon: ShieldCheck },
   { to: "/admin/reports", label: "Reports", icon: BarChart3 },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
