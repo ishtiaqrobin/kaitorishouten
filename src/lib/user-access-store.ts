@@ -73,7 +73,7 @@ export const userAccessStore = {
     const user: ManagedUser = {
       id: `${email}-${Date.now()}`,
       email,
-      name: input.name.trim() || email.split("@")[0],
+      name: input.name.trim() || email.split("@")[0] || email,
       role: input.role,
       status: "invited",
       addedAt: new Date().toISOString().slice(0, 10),
