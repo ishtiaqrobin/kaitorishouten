@@ -14,6 +14,7 @@ import { categoryGroups } from "@/data/catalog";
 import { flows } from "@/data/site";
 import { useReservation } from "@/components/reservation-context";
 import { PhoneDialog } from "@/components/phone-dialog";
+import { canAccessAdminConsole } from "@/lib/roles";
 import { useAuth } from "@/components/auth-context";
 
 const flowList = [flows.store, flows.mail, flows.corporate];
@@ -46,9 +47,9 @@ function AccountMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
-        {user.role === "admin" && (
+        {canAccessAdminConsole(user.role) && (
           <DropdownMenuItem asChild>
-            <Link to="/admin">Admin console</Link>
+            <Link to={user.role === "owner" ? "/admin" : "/admin/orders"}>Admin console</Link>
           </DropdownMenuItem>
         )}
         <DropdownMenuItem asChild>

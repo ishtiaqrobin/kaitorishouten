@@ -16,6 +16,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/components/auth-context";
 import { cn } from "@/lib/utils";
+import {
+  canAccessAdminConsole,
+  canAccessAdminPath,
+  landingPathFor,
+  roleLabels,
+} from "@/lib/roles";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin")({
@@ -39,14 +45,22 @@ function AdminLayout() {
   const { user, ready, signOut } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const allowed = canAccessAdminPath(user?.role, pathname);
 
   useEffect(() => {
     if (!ready) return;
-    if (!user) void navigate({ to: "/login", replace: true });
-    else if (user.role !== "admin") void navigate({ to: "/account", replace: true });
-  }, [ready, user, navigate]);
+    if (!user) {
+      void navigate({ to: "/login", replace: true });
+      return;
+    }
+    if (!canAccessAdminConsole(user.role)) {
+      void navigate({ to: "/account", replace: true });
+      return;
+    }
+    if (!allowed) void navigate({ to: landingPathFor(user.role), replace: true });
+  }, [ready, user, allowed, navigate]);
 
-  if (!ready || !user || user.role !== "admin") {
+  if (!ready || !user || !canAccessAdminConsole(user.role) || !allowed) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 text-center text-sm text-muted-foreground">
         Checking admin access…
@@ -61,11 +75,13 @@ function AdminLayout() {
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Admin console</p>
           <p className="mt-1 text-sm font-semibold">{user.name}</p>
           <Badge variant="secondary" className="mt-1">
-            Owner
+            {roleLabels[user.role]}
           </Badge>
         </div>
         <nav className="flex flex-col gap-1">
-          {navItems.map((item) => {
+          {navItems
+            .filter((item) => canAccessAdminPath(user.role, item.to))
+            .map((item) => {
             const active =
               "exact" in item && item.exact ? pathname === item.to : pathname.startsWith(item.to);
             return (

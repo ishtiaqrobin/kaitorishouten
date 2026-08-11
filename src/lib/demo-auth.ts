@@ -1,3 +1,5 @@
+import type { Role } from "./roles";
+
 export type DemoUser = {
   email: string;
   name: string;
@@ -5,7 +7,7 @@ export type DemoUser = {
   address: string;
   memberSince: string;
   tier: "Standard" | "Gold" | "Platinum";
-  role: "customer" | "admin";
+  role: Role;
 };
 
 export type DemoAccount = DemoUser & { password: string };
@@ -43,6 +45,16 @@ export const demoAccounts: DemoAccount[] = [
     address: "3-2-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005",
     memberSince: "2021-02-01",
     tier: "Platinum",
+    role: "owner",
+  },
+  {
+    email: "staff@kaitori.jp",
+    password: "staff1234",
+    name: "Aoi Nakamura",
+    phone: "03-1234-5679",
+    address: "3-2-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005",
+    memberSince: "2024-06-10",
+    tier: "Standard",
     role: "admin",
   },
 ];

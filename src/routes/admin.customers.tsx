@@ -61,13 +61,13 @@ function AdminCustomers() {
                     <Badge variant="secondary">{account.tier}</Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant={account.role === "admin" ? "default" : "outline"}>
+                    <Badge variant={account.role === "customer" ? "outline" : "default"}>
                       {account.role}
                     </Badge>
                   </TableCell>
                   <TableCell>{account.memberSince}</TableCell>
                   <TableCell className="text-right font-medium">
-                    {formatYen(account.role === "admin" ? 0 : lifetime)}
+                    {formatYen(account.role === "customer" ? lifetime : 0)}
                   </TableCell>
                 </TableRow>
               ))}
