@@ -16,6 +16,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/components/auth-context";
 import { cn } from "@/lib/utils";
+import {
+  canAccessAdminConsole,
+  canAccessAdminPath,
+  landingPathFor,
+  roleLabels,
+} from "@/lib/roles";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin")({
@@ -69,11 +75,13 @@ function AdminLayout() {
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Admin console</p>
           <p className="mt-1 text-sm font-semibold">{user.name}</p>
           <Badge variant="secondary" className="mt-1">
-            Owner
+            {roleLabels[user.role]}
           </Badge>
         </div>
         <nav className="flex flex-col gap-1">
-          {navItems.map((item) => {
+          {navItems
+            .filter((item) => canAccessAdminPath(user.role, item.to))
+            .map((item) => {
             const active =
               "exact" in item && item.exact ? pathname === item.to : pathname.startsWith(item.to);
             return (

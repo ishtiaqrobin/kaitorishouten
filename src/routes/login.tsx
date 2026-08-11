@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/components/auth-context";
 import { demoAccounts } from "@/lib/demo-auth";
+import { landingPathFor, roleLabels } from "@/lib/roles";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/login")({
@@ -40,7 +41,7 @@ function LoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (user) void navigate({ to: user.role === "admin" ? "/admin" : "/account", replace: true });
+    if (user) void navigate({ to: landingPathFor(user.role), replace: true });
   }, [user, navigate]);
 
 
@@ -53,7 +54,7 @@ function LoginPage() {
     }
     setError("");
     toast.success(`Welcome back, ${result.name}`);
-    void router.navigate({ to: result.role === "admin" ? "/admin" : "/account" });
+    void router.navigate({ to: landingPathFor(result.role) });
   }
 
   function fill(account: { email: string; password: string }) {
@@ -135,6 +136,9 @@ function LoginPage() {
                 <span className="block font-medium">{account.name}</span>
                 <span className="block text-muted-foreground">{account.email}</span>
                 <span className="block text-muted-foreground">{account.password}</span>
+                <span className="mt-1 block text-xs uppercase tracking-wide text-primary">
+                  {roleLabels[account.role]}
+                </span>
               </button>
             ))}
           </CardContent>
