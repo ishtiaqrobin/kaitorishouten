@@ -14,6 +14,7 @@ import { categoryGroups } from "@/data/catalog";
 import { flows } from "@/data/site";
 import { useReservation } from "@/components/reservation-context";
 import { PhoneDialog } from "@/components/phone-dialog";
+import { NotificationBell } from "@/components/notification-center";
 import { canAccessAdminConsole } from "@/lib/roles";
 import { useAuth } from "@/components/auth-context";
 
@@ -162,6 +163,7 @@ export function SiteHeader() {
               <Phone className="h-5 w-5" />
             </button>
           </PhoneDialog>
+          <NotificationBell />
           <AccountMenu />
 
 

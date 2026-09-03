@@ -3,11 +3,7 @@ import { Bell, Trash2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  NotificationBell as _unused,
-  notificationIcons,
-  useNotifications,
-} from "@/components/notification-center";
+import { notificationIcons, useNotifications } from "@/components/notification-center";
 import {
   clearNotifications,
   markAllNotificationsRead,
