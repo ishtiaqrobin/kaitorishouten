@@ -15,7 +15,6 @@ import {
 } from "@/lib/notification-store";
 import { cn } from "@/lib/utils";
 
-void _unused;
 
 export const Route = createFileRoute("/account/notifications")({
   head: () => ({
