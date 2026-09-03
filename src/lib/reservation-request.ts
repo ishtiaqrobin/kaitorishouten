@@ -1,3 +1,4 @@
+import { pushNotification } from "@/lib/notification-store";
 import type { Condition } from "@/data/catalog";
 
 export type ReservationRequestItem = {
@@ -68,6 +69,11 @@ export function saveReservationRequest(request: ReservationRequest) {
   const store = readStore();
   store[record.reference.toUpperCase()] = record;
   writeStore(store);
+  pushNotification({
+    type: "order",
+    title: `Reservation ${record.reference} received`,
+    body: `We received your ${record.method} request with ${record.items.length} item(s). We'll confirm shortly.`,
+  });
 }
 
 export function loadReservationRequest(): ReservationRequest | null {
@@ -103,6 +109,19 @@ export function updateReservationRequest(
   store[key] = updated;
   writeStore(store);
   syncSession(updated);
+  pushNotification(
+    updated.status === "cancelled"
+      ? {
+          type: "order",
+          title: `Reservation ${updated.reference} cancelled`,
+          body: "Your reservation was cancelled. You can create a new request at any time.",
+        }
+      : {
+          type: "order",
+          title: `Reservation ${updated.reference} updated`,
+          body: "Your reservation details were changed successfully.",
+        },
+  );
   return updated;
 }
 
