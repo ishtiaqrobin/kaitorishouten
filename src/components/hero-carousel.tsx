@@ -1,14 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { PriceSearch } from "@/components/price-search";
 
 type Slide = {
   eyebrow: string;
   title: string;
   lines: string[];
   cta: { label: string; to: string };
-  bg: string;
-  fg: string;
 };
 
 const slides: Slide[] = [
@@ -19,12 +18,8 @@ const slides: Slide[] = [
       "Yamato Transport and Sagawa Express only",
       "Five items or three phones per box",
       "Assessed value of ¥100,000 or more per box",
-      // "Size 160 / 30kg maximum per box",
-      // "Okinawa and remote islands excluded",
     ],
     cta: { label: "Campaign details", to: "/news/freight-campaign" },
-    bg: "oklch(0.94 0.09 92)",
-    fg: "oklch(0.32 0.14 45)",
   },
   {
     eyebrow: "New service",
@@ -35,8 +30,6 @@ const slides: Slide[] = [
       "Payouts roughly one business day faster",
     ],
     cta: { label: "How eKYC works", to: "/help/identity-verification" },
-    bg: "oklch(0.93 0.05 230)",
-    fg: "oklch(0.32 0.09 250)",
   },
   {
     eyebrow: "Store buyback",
@@ -47,8 +40,6 @@ const slides: Slide[] = [
       "Paid in cash immediately, any amount",
     ],
     cta: { label: "Find a store", to: "/shops" },
-    bg: "oklch(0.94 0.06 25)",
-    fg: "oklch(0.34 0.14 28)",
   },
   {
     eyebrow: "Prices up",
@@ -59,8 +50,6 @@ const slides: Slide[] = [
       "Prices reviewed every week",
     ],
     cta: { label: "See console prices", to: "/category/electronics/consoles" },
-    bg: "oklch(0.93 0.08 145)",
-    fg: "oklch(0.3 0.1 155)",
   },
   {
     eyebrow: "Business",
@@ -71,8 +60,6 @@ const slides: Slide[] = [
       "Invoice-compliant paperwork",
     ],
     cta: { label: "Corporate flow", to: "/flow/corporate" },
-    bg: "oklch(0.93 0.04 300)",
-    fg: "oklch(0.32 0.09 300)",
   },
 ];
 
@@ -92,57 +79,94 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative overflow-hidden transition-colors duration-500"
-      style={{ backgroundColor: slide.bg, color: slide.fg }}
+      className="relative overflow-hidden bg-primary text-primary-foreground"
       aria-roledescription="carousel"
     >
-      <div className="mx-auto flex min-h-[320px] max-w-5xl flex-col justify-center px-14 py-12 sm:min-h-[400px]">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] opacity-70">
-          {slide.eyebrow}
-        </p>
-        <h2 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">{slide.title}</h2>
-        <ul className="mt-6 space-y-2">
-          {slide.lines.map((line, i) => (
-            <li key={line} className="flex gap-3 text-sm sm:text-base">
-              <span className="font-bold opacity-60">{String(i + 1).padStart(2, "0")}</span>
-              <span>{line}</span>
-            </li>
-          ))}
-        </ul>
-        <Link
-          to={slide.cta.to as "/"}
-          className="mt-8 inline-flex w-fit items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-        >
-          {slide.cta.label}
-        </Link>
-      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-20"
+        style={{
+          background:
+            "radial-gradient(circle at 75% 20%, white 0%, transparent 55%)",
+        }}
+      />
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 pb-24 pt-14 md:flex-row md:items-start md:justify-between md:px-6">
+        <div className="max-w-xl text-center md:text-left">
+          <span
+            key={slide.title}
+            className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground"
+          >
+            {slide.eyebrow}
+          </span>
+          <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            {slide.title}
+          </h1>
+          <ul className="mx-auto mt-5 w-fit space-y-1.5 text-left md:mx-0">
+            {slide.lines.map((line) => (
+              <li
+                key={line}
+                className="flex gap-2.5 text-sm text-primary-foreground/85 sm:text-base"
+              >
+                <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-70" />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            to={slide.cta.to as "/"}
+            className="mt-7 inline-flex items-center rounded-full bg-card px-7 py-3 text-sm font-bold text-primary shadow-lg transition-transform hover:scale-[1.03] active:scale-95"
+          >
+            {slide.cta.label}
+          </Link>
 
-      <button
-        onClick={() => go(-1)}
-        aria-label="Previous slide"
-        className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full p-2 opacity-60 transition-opacity hover:opacity-100"
-      >
-        <ChevronLeft className="h-8 w-8" />
-      </button>
-      <button
-        onClick={() => go(1)}
-        aria-label="Next slide"
-        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2 opacity-60 transition-opacity hover:opacity-100"
-      >
-        <ChevronRight className="h-8 w-8" />
-      </button>
+          <div className="mt-8 flex items-center justify-center gap-3 md:justify-start">
+            <button
+              onClick={() => go(-1)}
+              aria-label="Previous slide"
+              className="rounded-full border border-primary-foreground/30 p-1.5 opacity-70 transition-opacity hover:opacity-100"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <div className="flex gap-2">
+              {slides.map((s, i) => (
+                <button
+                  key={s.title}
+                  onClick={() => setIndex(i)}
+                  aria-label={`Go to slide ${i + 1}`}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === index
+                      ? "w-7 bg-primary-foreground"
+                      : "w-1.5 bg-primary-foreground/35"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              onClick={() => go(1)}
+              aria-label="Next slide"
+              className="rounded-full border border-primary-foreground/30 p-1.5 opacity-70 transition-opacity hover:opacity-100"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
 
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-        {slides.map((s, i) => (
-          <button
-            key={s.title}
-            onClick={() => setIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className={`h-2.5 w-2.5 rounded-full border border-current transition-opacity ${
-              i === index ? "bg-current opacity-90" : "opacity-40"
-            }`}
-          />
-        ))}
+        <div className="w-full max-w-sm shrink-0 rounded-2xl bg-card p-6 text-card-foreground shadow-2xl">
+          <p className="mb-3 text-sm font-bold text-muted-foreground">
+            Check today's buyback price
+          </p>
+          <PriceSearch compact />
+          <div className="mt-4 flex flex-wrap gap-2">
+            {["iPhone 16 Pro", "Switch 2", "Yamazaki 12yr"].map((chip) => (
+              <span
+                key={chip}
+                className="rounded bg-muted px-2 py-1 text-[10px] font-semibold text-muted-foreground"
+              >
+                {chip}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
