@@ -179,7 +179,8 @@ function Home() {
               </p>
             </div>
             <Link
-              to="/category/electronics"
+              to="/category/$group"
+              params={{ group: "electronics" }}
               className="text-sm font-semibold text-primary hover:underline"
             >
               View all prices
