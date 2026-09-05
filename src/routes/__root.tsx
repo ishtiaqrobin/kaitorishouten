@@ -15,6 +15,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ReservationProvider } from "@/components/reservation-context";
 import { AuthProvider } from "@/components/auth-context";
+import { ReservationRealtime } from "@/components/reservation-realtime";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -141,6 +142,7 @@ function RootComponent() {
             </main>
             <SiteFooter />
           </div>
+          <ReservationRealtime />
           <Toaster position="top-center" />
         </ReservationProvider>
       </AuthProvider>

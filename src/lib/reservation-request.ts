@@ -1,4 +1,8 @@
 import { pushNotification } from "@/lib/notification-store";
+import {
+  fetchReservationFromCloud,
+  upsertReservationInCloud,
+} from "@/lib/reservation-cloud";
 import type { Condition } from "@/data/catalog";
 
 export type ReservationRequestItem = {
@@ -51,12 +55,26 @@ function readStore(): Record<string, ReservationRequest> {
   }
 }
 
+const STORE_EVENT = "kaitori-reservation-store-change";
+
 function writeStore(store: Record<string, ReservationRequest>) {
   try {
     window.localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    window.dispatchEvent(new Event(STORE_EVENT));
   } catch {
     /* ignore */
   }
+}
+
+/** Notified whenever any reservation changes locally or arrives from the cloud. */
+export function subscribeReservationStore(cb: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener(STORE_EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(STORE_EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
 }
 
 export function saveReservationRequest(request: ReservationRequest) {
@@ -69,11 +87,40 @@ export function saveReservationRequest(request: ReservationRequest) {
   const store = readStore();
   store[record.reference.toUpperCase()] = record;
   writeStore(store);
+  void upsertReservationInCloud(record);
   pushNotification({
     type: "order",
     title: `Reservation ${record.reference} received`,
     body: `We received your ${record.method} request with ${record.items.length} item(s). We'll confirm shortly.`,
   });
+}
+
+/** Look up a reservation in the cloud first, then this browser as a fallback. */
+export async function lookupReservationRequest(
+  reference: string,
+): Promise<ReservationRequest | null> {
+  if (!reference.trim()) return null;
+  const remote = await fetchReservationFromCloud(reference);
+  if (remote) {
+    applyRemoteReservation(remote);
+    return remote;
+  }
+  return findReservationRequest(reference);
+}
+
+/**
+ * Mirror a reservation received from the cloud into this browser, without
+ * pushing it back. Returns the previous copy so callers can spot status changes.
+ */
+export function applyRemoteReservation(record: ReservationRequest) {
+  const store = readStore();
+  const key = record.reference.toUpperCase();
+  const previous = store[key] ?? null;
+  if (previous && JSON.stringify(previous) === JSON.stringify(record)) return previous;
+  store[key] = record;
+  writeStore(store);
+  syncSession(record);
+  return previous;
 }
 
 export function loadReservationRequest(): ReservationRequest | null {
@@ -109,6 +156,7 @@ export function updateReservationRequest(
   store[key] = updated;
   writeStore(store);
   syncSession(updated);
+  void upsertReservationInCloud(updated);
   pushNotification(
     updated.status === "cancelled"
       ? {
