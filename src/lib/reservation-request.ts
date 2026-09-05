@@ -156,6 +156,7 @@ export function updateReservationRequest(
   store[key] = updated;
   writeStore(store);
   syncSession(updated);
+  void upsertReservationInCloud(updated);
   pushNotification(
     updated.status === "cancelled"
       ? {
