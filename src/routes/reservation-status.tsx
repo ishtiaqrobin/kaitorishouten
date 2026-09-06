@@ -10,8 +10,9 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { conditionLabels, formatYen } from "@/data/catalog";
+import { useLiveReservation } from "@/hooks/use-live-reservation";
 import {
-  findReservationRequest,
+  lookupReservationRequest,
   methodLabels,
   type ReservationRequest,
   type ReservationStatus,
@@ -49,9 +50,12 @@ const statusConfig: Record<
 
 function ReservationStatusPage() {
   const [reference, setReference] = useState("");
-  const [request, setRequest] = useState<ReservationRequest | null>(null);
+  const [tracked, setTracked] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [searching, setSearching] = useState(false);
 
+  // Live copy: refreshes automatically when the reservation changes anywhere.
+  const request: ReservationRequest | null = useLiveReservation(tracked);
   const config = request ? statusConfig[request.status ?? "pending"] : null;
 
   return (
@@ -67,14 +71,17 @@ function ReservationStatusPage() {
           className="flex flex-wrap items-end gap-3"
           onSubmit={(event) => {
             event.preventDefault();
-            const found = findReservationRequest(reference);
-            if (!found) {
-              setRequest(null);
-              setNotFound(true);
-              return;
-            }
-            setNotFound(false);
-            setRequest(found);
+            setSearching(true);
+            void lookupReservationRequest(reference).then((found) => {
+              setSearching(false);
+              if (!found) {
+                setTracked(null);
+                setNotFound(true);
+                return;
+              }
+              setNotFound(false);
+              setTracked(found.reference);
+            });
           }}
         >
           <div className="min-w-56 flex-1 space-y-2">
@@ -87,18 +94,17 @@ function ReservationStatusPage() {
               required
             />
           </div>
-          <Button type="submit">
+          <Button type="submit" disabled={searching}>
             <Search className="mr-2 h-4 w-4" />
-            Track status
+            {searching ? "Checking…" : "Track status"}
           </Button>
         </form>
 
         {notFound && (
           <div className="mt-6 rounded-md border border-border p-4 text-sm text-muted-foreground">
-            <p>No reservation matches that reference in this browser.</p>
+            <p>No reservation matches that reference.</p>
             <p className="mt-1">
-              Reservations are stored locally on this demo site, so use the device you booked from.
-              You can also{" "}
+              Double-check the reference on your confirmation, or{" "}
               <Link to="/reserve" className="underline hover:text-primary">
                 start a new reservation
               </Link>
