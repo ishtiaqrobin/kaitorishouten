@@ -6,6 +6,7 @@ import { downloadReservationPdf } from "@/lib/reservation-pdf";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { conditionLabels, formatYen } from "@/data/catalog";
+import { useLiveReservation } from "@/hooks/use-live-reservation";
 import {
   loadReservationRequest,
   methodLabels,
@@ -33,13 +34,17 @@ export const Route = createFileRoute("/reservation-confirmed")({
 });
 
 function ReservationConfirmedPage() {
-  const [request, setRequest] = useState<ReservationRequest | null>(null);
+  const [initial, setInitial] = useState<ReservationRequest | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setRequest(loadReservationRequest());
+    setInitial(loadReservationRequest());
     setReady(true);
   }, []);
+
+  // Live copy from the cloud, so status changes show up without a refresh.
+  const live = useLiveReservation(initial?.reference ?? null);
+  const request = live ?? initial;
 
   if (!ready) return null;
 
