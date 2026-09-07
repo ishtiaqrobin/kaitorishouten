@@ -91,3 +91,17 @@ export function subscribeToReservationChanges(
     void supabase.removeChannel(channel);
   };
 }
+
+/** Fetch the cloud copies of several reservations at once. */
+export async function fetchReservationsFromCloud(
+  references: string[],
+): Promise<ReservationRequest[]> {
+  const refs = Array.from(new Set(references.map((r) => r.trim().toUpperCase()))).filter(Boolean);
+  if (refs.length === 0) return [];
+  const { data, error } = await supabase
+    .from("reservations")
+    .select("*")
+    .in("reference", refs);
+  if (error || !data) return [];
+  return (data as ReservationRow[]).map(rowToRequest);
+}

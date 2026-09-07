@@ -202,3 +202,9 @@ export const timeSlots = [
   "15:00 – 18:00",
   "18:00 – 20:00",
 ] as const;
+
+/** Every reservation known to this browser, newest first. */
+export function listReservationRequests(): ReservationRequest[] {
+  if (typeof window === "undefined") return [];
+  return Object.values(readStore()).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+}
