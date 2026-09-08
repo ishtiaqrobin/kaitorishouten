@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { getOrdersForEmail } from "@/lib/orders.functions";
 
 export type PaymentStatus = "unpaid" | "processing" | "paid";
 export type FulfillmentStatus =
