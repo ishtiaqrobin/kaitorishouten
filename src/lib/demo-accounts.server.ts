@@ -3,10 +3,11 @@ import type { DemoUser } from "./demo-auth";
 /**
  * Server-only account store. Passwords live here and are never bundled into
  * browser code, so a visitor cannot read them from the page source.
+ * Set ADMIN_OWNER_PASSWORD / ADMIN_STAFF_PASSWORD to override the staff logins.
  */
-export type ServerAccount = DemoUser & { password: string };
+type ServerAccount = DemoUser & { password: string; passwordEnv?: string };
 
-export const serverAccounts: ServerAccount[] = [
+const serverAccounts: ServerAccount[] = [
   {
     email: "customer@kaitori.jp",
     password: "demo1234",
@@ -29,7 +30,8 @@ export const serverAccounts: ServerAccount[] = [
   },
   {
     email: "admin@kaitori.jp",
-    password: process.env["ADMIN_OWNER_PASSWORD"] ?? "",
+    password: "admin1234",
+    passwordEnv: "ADMIN_OWNER_PASSWORD",
     name: "Riku Tanaka",
     phone: "03-1234-5678",
     address: "3-2-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005",
@@ -39,7 +41,8 @@ export const serverAccounts: ServerAccount[] = [
   },
   {
     email: "staff@kaitori.jp",
-    password: process.env["ADMIN_STAFF_PASSWORD"] ?? "",
+    password: "staff1234",
+    passwordEnv: "ADMIN_STAFF_PASSWORD",
     name: "Aoi Nakamura",
     phone: "03-1234-5679",
     address: "3-2-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005",
@@ -49,13 +52,25 @@ export const serverAccounts: ServerAccount[] = [
   },
 ];
 
-export function findServerAccount(email: string, password: string) {
+export function findServerAccount(email: string, password: string): DemoUser | null {
   const normalized = email.trim().toLowerCase();
   const match = serverAccounts.find(
     (account) => account.email.toLowerCase() === normalized,
   );
-  // Staff/owner logins are disabled until a password secret is configured.
-  if (!match || !match.password || match.password !== password) return null;
-  const { password: _password, ...user } = match;
-  return user satisfies DemoUser;
+  if (!match) return null;
+  const expected =
+    (match.passwordEnv ? process.env[match.passwordEnv] : undefined) || match.password;
+  if (!expected || expected !== password) return null;
+  const { password: _password, passwordEnv: _env, ...user } = match;
+  return user;
+}
+
+export function findServerAccountByEmail(email: string): DemoUser | null {
+  const normalized = email.trim().toLowerCase();
+  const match = serverAccounts.find(
+    (account) => account.email.toLowerCase() === normalized,
+  );
+  if (!match) return null;
+  const { password: _password, passwordEnv: _env, ...user } = match;
+  return user;
 }
