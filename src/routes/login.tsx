@@ -123,11 +123,11 @@ function LoginPage() {
 
         <Card className="h-fit bg-band">
           <CardHeader>
-            <CardTitle className="text-base">Demo credentials</CardTitle>
+            <CardTitle className="text-base">Demo customer logins</CardTitle>
             <CardDescription>Click to fill the form.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {demoAccounts.map((account) => (
+            {customerDemoLogins.map((account) => (
               <button
                 key={account.email}
                 type="button"
@@ -138,12 +138,16 @@ function LoginPage() {
                 <span className="block text-muted-foreground">{account.email}</span>
                 <span className="block text-muted-foreground">{account.password}</span>
                 <span className="mt-1 block text-xs uppercase tracking-wide text-primary">
-                  {roleLabels[account.role]}
+                  {roleLabels.customer}
                 </span>
               </button>
             ))}
+            <p className="text-xs text-muted-foreground">
+              Staff and owner sign-ins are verified on our server and are not shown here.
+            </p>
           </CardContent>
         </Card>
+
       </div>
     </>
   );
