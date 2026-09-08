@@ -70,28 +70,43 @@ export function rowToOrder(row: OrderRow): CustomerOrder {
   };
 }
 
-/** All orders belonging to one customer email. */
+/** All orders belonging to one customer email, read through the secure server. */
 export async function fetchOrdersForEmail(email: string): Promise<CustomerOrder[]> {
-  const { data, error } = await supabase
-    .from("orders")
-    .select("*")
-    .eq("email", email.trim().toLowerCase())
-    .order("order_date", { ascending: false });
-  if (error || !data) return [];
-  return (data as OrderRow[]).map(rowToOrder);
+  const address = email.trim().toLowerCase();
+  if (!address) return [];
+  try {
+    const rows = await getOrdersForEmail({ data: { email: address } });
+    return (rows as OrderRow[]).map(rowToOrder);
+  } catch {
+    return [];
+  }
 }
 
-/** Live feed of order inserts/updates from any device. */
-export function subscribeToOrderChanges(onChange: (order: CustomerOrder) => void) {
-  const channel = supabase
-    .channel("orders-live")
-    .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, (payload) => {
-      const row = payload.new as OrderRow | null;
-      if (row?.reference) onChange(rowToOrder(row));
-    })
-    .subscribe();
+/** Live feed of order changes for one customer, polled from the secure server. */
+export function subscribeToOrderChanges(
+  email: string,
+  onChange: (order: CustomerOrder) => void,
+  intervalMs = 10_000,
+) {
+  if (typeof window === "undefined" || !email) return () => {};
+  let stopped = false;
+  const seen = new Map<string, string>();
+
+  const tick = async () => {
+    const rows = await fetchOrdersForEmail(email);
+    if (stopped) return;
+    rows.forEach((order) => {
+      const previous = seen.get(order.reference);
+      seen.set(order.reference, order.updatedAt);
+      if (previous && previous !== order.updatedAt) onChange(order);
+    });
+  };
+
+  void tick();
+  const timer = window.setInterval(() => void tick(), intervalMs);
 
   return () => {
-    void supabase.removeChannel(channel);
+    stopped = true;
+    window.clearInterval(timer);
   };
 }
