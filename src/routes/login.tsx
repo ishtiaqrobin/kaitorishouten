@@ -45,11 +45,11 @@ function LoginPage() {
   }, [user, navigate]);
 
 
-  function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const result = signIn(email, password);
+    const result = await signIn(email, password);
     if (!result) {
-      setError("Those credentials don't match a demo account.");
+      setError("Those credentials don't match an account.");
       return;
     }
     setError("");
@@ -62,6 +62,7 @@ function LoginPage() {
     setPassword(account.password);
     setError("");
   }
+
 
   return (
     <>
