@@ -14,7 +14,6 @@ const customerDemoLogins = [
   { email: "guest@kaitori.jp", password: "guest1234", name: "Kenji Mori" },
 ];
 
-import { landingPathFor, roleLabels } from "@/lib/roles";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/login")({
