@@ -1,4 +1,8 @@
-import { supabase } from "@/integrations/supabase/client";
+import {
+  getReservationByReference,
+  getReservationsByReferences,
+  saveReservation,
+} from "@/lib/reservations.functions";
 import type { ReservationRequest, ReservationStatus } from "@/lib/reservation-request";
 
 type ReservationRow = {
@@ -33,63 +37,42 @@ export function rowToRequest(row: ReservationRow): ReservationRequest {
   };
 }
 
-function requestToRow(request: ReservationRequest) {
-  return {
-    reference: request.reference,
-    status: request.status ?? "pending",
-    name: request.name,
-    email: request.email,
-    phone: request.phone,
-    method: request.method,
-    preferred_date: request.preferredDate,
-    time_slot: request.timeSlot,
-    notes: request.notes,
-    items: request.items,
-    total: request.total,
-    created_at: request.createdAt,
-  };
-}
-
 /** Store (or update) a reservation in the cloud so every device sees it. */
 export async function upsertReservationInCloud(request: ReservationRequest) {
-  const { error } = await supabase
-    .from("reservations")
-    .upsert(requestToRow(request), { onConflict: "reference" });
-  if (error) console.error("Reservation sync failed", error);
+  try {
+    await saveReservation({
+      data: {
+        reference: request.reference,
+        status: request.status ?? "pending",
+        createdAt: request.createdAt,
+        name: request.name,
+        email: request.email,
+        phone: request.phone,
+        method: request.method,
+        preferredDate: request.preferredDate,
+        timeSlot: request.timeSlot,
+        notes: request.notes,
+        items: request.items,
+        total: request.total,
+      },
+    });
+  } catch (error) {
+    console.error("Reservation sync failed", error);
+  }
 }
 
 /** Look a reservation up in the cloud by its reference number. */
 export async function fetchReservationFromCloud(
   reference: string,
 ): Promise<ReservationRequest | null> {
-  const { data, error } = await supabase
-    .from("reservations")
-    .select("*")
-    .eq("reference", reference.trim().toUpperCase())
-    .maybeSingle();
-  if (error || !data) return null;
-  return rowToRequest(data as ReservationRow);
-}
-
-/** Live feed of reservation inserts/updates from any device. */
-export function subscribeToReservationChanges(
-  onChange: (request: ReservationRequest) => void,
-) {
-  const channel = supabase
-    .channel("reservations-live")
-    .on(
-      "postgres_changes",
-      { event: "*", schema: "public", table: "reservations" },
-      (payload) => {
-        const row = payload.new as ReservationRow | null;
-        if (row?.reference) onChange(rowToRequest(row));
-      },
-    )
-    .subscribe();
-
-  return () => {
-    void supabase.removeChannel(channel);
-  };
+  try {
+    const row = await getReservationByReference({
+      data: { reference: reference.trim().toUpperCase() },
+    });
+    return row ? rowToRequest(row as ReservationRow) : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Fetch the cloud copies of several reservations at once. */
@@ -98,10 +81,49 @@ export async function fetchReservationsFromCloud(
 ): Promise<ReservationRequest[]> {
   const refs = Array.from(new Set(references.map((r) => r.trim().toUpperCase()))).filter(Boolean);
   if (refs.length === 0) return [];
-  const { data, error } = await supabase
-    .from("reservations")
-    .select("*")
-    .in("reference", refs);
-  if (error || !data) return [];
-  return (data as ReservationRow[]).map(rowToRequest);
+  try {
+    const rows = await getReservationsByReferences({ data: { references: refs } });
+    return (rows as ReservationRow[]).map(rowToRequest);
+  } catch {
+    return [];
+  }
+}
+
+const STORE_KEY = "kaitori-reservation-store";
+
+function knownReferences(): string[] {
+  try {
+    const raw = window.localStorage.getItem(STORE_KEY);
+    return raw ? Object.keys(JSON.parse(raw) as Record<string, unknown>) : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Live feed of reservation changes. Only reservations whose reference number
+ * this browser already holds are checked, and the secure server does the read.
+ */
+export function subscribeToReservationChanges(
+  onChange: (request: ReservationRequest) => void,
+  intervalMs = 10_000,
+) {
+  if (typeof window === "undefined") return () => {};
+  let stopped = false;
+
+  const tick = async () => {
+    const refs = knownReferences();
+    if (refs.length === 0) return;
+    const rows = await fetchReservationsFromCloud(refs);
+    if (stopped) return;
+    rows.forEach(onChange);
+  };
+
+  void tick();
+  const timer = window.setInterval(() => void tick(), intervalMs);
+
+  return () => {
+    stopped = true;
+    window.clearInterval(timer);
+  };
 }
