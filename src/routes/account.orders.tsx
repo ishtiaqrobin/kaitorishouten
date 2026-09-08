@@ -71,8 +71,8 @@ function OrdersPage() {
 
   useEffect(() => {
     void load();
-    const off = subscribeToOrderChanges((order) => {
-      if (order.email.toLowerCase() !== email.toLowerCase()) return;
+    if (!email) return;
+    const off = subscribeToOrderChanges(email, (order: CustomerOrder) => {
       setOrders((prev) => {
         const exists = prev.some((o) => o.reference === order.reference);
         const next = exists
