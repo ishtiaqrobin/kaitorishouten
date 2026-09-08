@@ -81,7 +81,7 @@ function LoginPage() {
         <Card>
           <CardHeader>
             <CardTitle>Sign in</CardTitle>
-            <CardDescription>Demo authentication — nothing is sent to a server.</CardDescription>
+            <CardDescription>Your credentials are checked on our server.</CardDescription>
           </CardHeader>
           <CardContent>
             <form className="space-y-4" onSubmit={onSubmit}>
