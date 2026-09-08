@@ -6,7 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/components/auth-context";
-import { demoAccounts } from "@/lib/demo-auth";
+import { landingPathFor, roleLabels } from "@/lib/roles";
+
+/** Public demo customer logins only — staff passwords stay on the server. */
+const customerDemoLogins = [
+  { email: "customer@kaitori.jp", password: "demo1234", name: "Hana Sato" },
+  { email: "guest@kaitori.jp", password: "guest1234", name: "Kenji Mori" },
+];
+
 import { landingPathFor, roleLabels } from "@/lib/roles";
 import { toast } from "sonner";
 
