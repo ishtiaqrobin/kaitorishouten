@@ -6,8 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/components/auth-context";
-import { demoAccounts } from "@/lib/demo-auth";
 import { landingPathFor, roleLabels } from "@/lib/roles";
+
+/** Public demo customer logins only — staff passwords stay on the server. */
+const customerDemoLogins = [
+  { email: "customer@kaitori.jp", password: "demo1234", name: "Hana Sato" },
+  { email: "guest@kaitori.jp", password: "guest1234", name: "Kenji Mori" },
+];
+
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/login")({
@@ -45,11 +51,11 @@ function LoginPage() {
   }, [user, navigate]);
 
 
-  function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const result = signIn(email, password);
+    const result = await signIn(email, password);
     if (!result) {
-      setError("Those credentials don't match a demo account.");
+      setError("Those credentials don't match an account.");
       return;
     }
     setError("");
@@ -63,6 +69,7 @@ function LoginPage() {
     setError("");
   }
 
+
   return (
     <>
       <PageHeader
@@ -74,7 +81,7 @@ function LoginPage() {
         <Card>
           <CardHeader>
             <CardTitle>Sign in</CardTitle>
-            <CardDescription>Demo authentication — nothing is sent to a server.</CardDescription>
+            <CardDescription>Your credentials are checked on our server.</CardDescription>
           </CardHeader>
           <CardContent>
             <form className="space-y-4" onSubmit={onSubmit}>
@@ -122,11 +129,11 @@ function LoginPage() {
 
         <Card className="h-fit bg-band">
           <CardHeader>
-            <CardTitle className="text-base">Demo credentials</CardTitle>
+            <CardTitle className="text-base">Demo customer logins</CardTitle>
             <CardDescription>Click to fill the form.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {demoAccounts.map((account) => (
+            {customerDemoLogins.map((account) => (
               <button
                 key={account.email}
                 type="button"
@@ -137,12 +144,16 @@ function LoginPage() {
                 <span className="block text-muted-foreground">{account.email}</span>
                 <span className="block text-muted-foreground">{account.password}</span>
                 <span className="mt-1 block text-xs uppercase tracking-wide text-primary">
-                  {roleLabels[account.role]}
+                  {roleLabels.customer}
                 </span>
               </button>
             ))}
+            <p className="text-xs text-muted-foreground">
+              Staff and owner sign-ins are verified on our server and are not shown here.
+            </p>
           </CardContent>
         </Card>
+
       </div>
     </>
   );

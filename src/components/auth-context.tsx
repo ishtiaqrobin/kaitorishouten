@@ -8,56 +8,90 @@ import {
   type ReactNode,
 } from "react";
 import {
-  readSession,
-  signInDemo,
-  signOutDemo,
-  writeSession,
+  clearSession,
+  readProfileEdits,
+  readToken,
+  writeProfileEdits,
+  writeToken,
   type DemoUser,
+  type ProfileEdits,
 } from "@/lib/demo-auth";
+import { signInServer, verifySessionServer } from "@/lib/auth.functions";
 
 type AuthValue = {
   user: DemoUser | null;
   ready: boolean;
-  signIn: (email: string, password: string) => DemoUser | null;
+  signIn: (email: string, password: string) => Promise<DemoUser | null>;
   signOut: () => void;
-  updateProfile: (patch: Partial<DemoUser>) => void;
+  updateProfile: (patch: ProfileEdits) => void;
 };
 
 const AuthContext = createContext<AuthValue | null>(null);
+
+function withEdits(user: DemoUser): DemoUser {
+  return { ...user, ...readProfileEdits() };
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<DemoUser | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setUser(readSession());
-    setReady(true);
-    const sync = () => setUser(readSession());
-    window.addEventListener("kaitori-auth-change", sync);
-    window.addEventListener("storage", sync);
+    let active = true;
+
+    /** Every session is re-validated by the server; localStorage is not trusted. */
+    async function sync() {
+      const token = readToken();
+      if (!token) {
+        if (active) setUser(null);
+        return;
+      }
+      try {
+        const verified = await verifySessionServer({ data: { token } });
+        if (active) setUser(verified ? withEdits(verified) : null);
+      } catch {
+        if (active) setUser(null);
+      }
+    }
+
+    void sync().finally(() => {
+      if (active) setReady(true);
+    });
+
+    const onChange = () => void sync();
+    window.addEventListener("kaitori-auth-change", onChange);
+    window.addEventListener("storage", onChange);
     return () => {
-      window.removeEventListener("kaitori-auth-change", sync);
-      window.removeEventListener("storage", sync);
+      active = false;
+      window.removeEventListener("kaitori-auth-change", onChange);
+      window.removeEventListener("storage", onChange);
     };
   }, []);
 
-  const signIn = useCallback((email: string, password: string) => {
-    const result = signInDemo(email, password);
-    if (result) setUser(result);
-    return result;
+  const signIn = useCallback(async (email: string, password: string) => {
+    try {
+      const result = await signInServer({ data: { email, password } });
+      if (!result) return null;
+      writeToken(result.token);
+      const next = withEdits(result.user);
+      setUser(next);
+      return next;
+    } catch {
+      return null;
+    }
   }, []);
 
   const signOut = useCallback(() => {
-    signOutDemo();
+    clearSession();
     setUser(null);
   }, []);
 
-  const updateProfile = useCallback((patch: Partial<DemoUser>) => {
+  const updateProfile = useCallback((patch: ProfileEdits) => {
     setUser((prev) => {
       if (!prev) return prev;
-      const next = { ...prev, ...patch };
-      writeSession(next);
-      return next;
+      const edits = { ...readProfileEdits(), ...patch };
+      writeProfileEdits(edits);
+      return { ...prev, ...edits };
     });
   }, []);
 
