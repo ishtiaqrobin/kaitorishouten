@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      orders: {
+        Row: {
+          created_at: string
+          email: string
+          fulfillment_status: string
+          items: Json
+          method: string
+          order_date: string
+          payment_status: string
+          reference: string
+          store: string
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          fulfillment_status?: string
+          items?: Json
+          method?: string
+          order_date?: string
+          payment_status?: string
+          reference: string
+          store?: string
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          fulfillment_status?: string
+          items?: Json
+          method?: string
+          order_date?: string
+          payment_status?: string
+          reference?: string
+          store?: string
+          total?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       reservations: {
         Row: {
           created_at: string
