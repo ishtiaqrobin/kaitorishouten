@@ -51,9 +51,13 @@ export const getReservationByReference = createServerFn({ method: "GET" })
 
 /** Read several reservations the visitor already holds references for. */
 export const getReservationsByReferences = createServerFn({ method: "GET" })
-  .inputValidator((data: unknown) =>
-    z.object({ references: z.array(referenceSchema).max(50) }).parse(data),
-  )
+  .inputValidator((data: unknown) => {
+    const parsed = z
+      .object({ references: z.array(z.string().trim().toUpperCase().max(60)).max(100) })
+      .parse(data);
+    // Skip stray/legacy entries instead of failing the whole lookup.
+    return { references: parsed.references.filter((ref) => REFERENCE_PATTERN.test(ref)).slice(0, 50) };
+  })
   .handler(async ({ data }) => {
     const refs = Array.from(new Set(data.references));
     if (refs.length === 0) return [];
