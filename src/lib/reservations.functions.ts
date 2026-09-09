@@ -1,11 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+const REFERENCE_PATTERN = /^KS-\d{8}-[A-Z0-9]{4,10}$/;
+
 const referenceSchema = z
   .string()
   .trim()
   .toUpperCase()
-  .regex(/^KS-\d{8}-[A-Z0-9]{6}$/, "Invalid reservation reference");
+  .regex(REFERENCE_PATTERN, "Invalid reservation reference");
 
 const itemSchema = z.object({
   productId: z.string().max(120),
