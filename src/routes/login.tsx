@@ -42,9 +42,11 @@ function LoginPage() {
   const { signIn, user } = useAuth();
   const navigate = useNavigate();
   const router = useRouter();
+  const [mode, setMode] = useState<"customer" | "staff">("customer");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const staff = mode === "staff";
 
   useEffect(() => {
     if (user) void navigate({ to: landingPathFor(user.role), replace: true });
